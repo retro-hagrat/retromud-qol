@@ -1,0 +1,1 @@
+[ { "name": "walk", "isActive": "yes", "isFolder": "no", "regex": "^walk(?: (.*))?$" } ]

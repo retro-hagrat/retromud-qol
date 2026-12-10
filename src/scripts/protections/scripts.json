@@ -1,0 +1,11 @@
+[
+  { "name": "defs_generated", "isActive": "yes", "isFolder": "no" },
+  { "name": "defs_overrides", "isActive": "yes", "isFolder": "no" },
+  { "name": "defs", "isActive": "yes", "isFolder": "no" },
+  { "name": "match", "isActive": "yes", "isFolder": "no" },
+  { "name": "resolve", "isActive": "yes", "isFolder": "no" },
+  { "name": "state", "isActive": "yes", "isFolder": "no" },
+  { "name": "view", "isActive": "yes", "isFolder": "no" },
+  { "name": "store", "isActive": "yes", "isFolder": "no" },
+  { "name": "mudlet", "isActive": "yes", "isFolder": "no" }
+]

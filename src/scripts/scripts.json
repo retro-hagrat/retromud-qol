@@ -1,0 +1,5 @@
+[
+  { "name": "core", "isFolder": "yes", "isActive": "yes" },
+  { "name": "transport", "isFolder": "yes", "isActive": "yes" },
+  { "name": "protections", "isFolder": "yes", "isActive": "yes" }
+]

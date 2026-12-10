@@ -1,0 +1,147 @@
+-- Tests for src/scripts/transport/walk.lua and walks.lua. Run from the repo root: lua test/walk_test.lua
+local root = (arg[0]:match("^(.*)/test/[^/]*$")) or "."
+dofile(root .. "/src/scripts/core/colors.lua")
+dofile(root .. "/src/scripts/transport/routes.lua")
+dofile(root .. "/src/scripts/transport/walks.lua")
+dofile(root .. "/src/scripts/transport/walk.lua")
+local W = rmqol.walks
+local fails, count = 0, 0
+local function eq(got, want, label)
+    count = count + 1
+    if got ~= want then
+        fails = fails + 1
+        print(("FAIL %s\n   got:  %s\n   want: %s"):format(label, tostring(got), tostring(want)))
+    end
+end
+
+---------------------------------------------------------------- build, on the real data
+local t = W.build()
+eq(t.ngate.gydnia, "2 sw;s;charthur;14 s;w", "plain walk")
+eq(t.ngate.statue6, t.ngate.gydnia, "destination nickname")
+eq(t.sgate, t.sungate, "origin alias shares its table")
+eq(t.ngate.ngate, "", "an origin reaches itself")
+eq(t.keystone.gydnia, "n;e;3 n;2 sw;s;charthur;14 s;w", "chain: keystone walks through ngate")
+eq(t.keystone.statue6, t.keystone.gydnia, "chains carry nicknames")
+eq(t.sauronan.lag, "n;out;2 e;7 s;38 e", "chain through an origin alias")
+eq(t.grove.welstar, "2 u;24 nw;2 d", "restored grove walk")
+eq(t.grove.wedon, "2 u;15 w;4 nw", "grove to wedon is the corrected walk")
+eq(t.keystone.joinwish, "n;3 e;3 s;2 e;n", "placeholder step removed")
+
+local bad, n = {}, 0
+for o, ds in pairs(t) do
+    for d, r in pairs(ds) do
+        n = n + 1
+        if not rmqol.transport.expand(r) then bad[#bad + 1] = o .. " " .. d end
+    end
+end
+eq(#bad, 0, "every walk parses: " .. table.concat(bad, ", "))
+eq(n > 1000, true, "the full table is built")
+
+---------------------------------------------------------------- build rules, on small data
+local saved = { W.routes, W.nicknames, W.originAliases, W.chains }
+W.routes = { a = { b = "n", c = "n;e;e;e;e" }, b = { c = "e", d = "s" } }
+W.nicknames = { a = { bee = "b", ghost = "zz" } }
+W.originAliases = { aa = "a", ghost = "nowhere" }
+W.chains = { { "a", "b" }, { "x", "b" }, { "b", "x" } }
+t = W.build()
+eq(t.a.bee, "n", "nickname copies the walk")
+eq(t.a.ghost, nil, "nickname of an unknown destination is skipped")
+eq(t.a.c, "n;e", "chain replaces a longer walk")
+eq(t.a.d, "n;s", "chain adds a new walk")
+eq(t.a.a, "", "chain keeps the empty self walk")
+eq(t.ghost, nil, "alias of an unknown origin is skipped")
+eq(t.x, nil, "chain with an unknown origin is skipped")
+W.routes, W.nicknames, W.originAliases, W.chains = saved[1], saved[2], saved[3], saved[4]
+W.build()
+
+---------------------------------------------------------------- run
+local sent, said, levels
+local function reset() sent, said, levels = {}, {}, {} end
+local function send(c, echo) sent[#sent + 1] = c; eq(echo, false, "steps are sent without echo") end
+local function out(m, l) said[#said + 1] = m; levels[#levels + 1] = l end
+
+reset(); eq(W.run("ngate gydnia", send, out), true, "named walk")
+eq(table.concat(sent, " "), "sw sw s charthur s s s s s s s s s s s s s s w", "named walk steps")
+eq(levels[1], "ok", "named walk is reported green")
+reset(); eq(W.run("  NGATE  Gydnia ", send, out), true, "case and spaces are ignored")
+reset(); eq(W.run("sgate wsh", send, out), true, "origin alias")
+eq(table.concat(sent, " "), "nw w w w w w w w w", "origin alias steps")
+reset(); eq(W.run("suthnassgate air tower", send, out), true, "destination with a space")
+reset(); eq(W.run("n;2 e", send, out), true, "typed route")
+eq(table.concat(sent, " "), "n e e", "typed route steps")
+reset(); eq(W.run("9ne, d", send, out), true, "typed comma route")
+
+reset(); eq(W.run("", send, out), false, "no text prints usage")
+eq(said[1]:find("ngate", 1, true) ~= nil, true, "usage lists origins")
+reset(); eq(W.run("ngate", send, out), false, "origin alone lists destinations")
+eq(said[1]:find("gydnia", 1, true) ~= nil, true, "destinations are listed")
+reset(); eq(W.run("nowhere x", send, out), false, "unknown origin")
+eq(levels[1], "err", "unknown origin is an error")
+reset(); eq(W.run("ngate <nowhere>", send, out), false, "unknown destination")
+eq(said[1]:find("<nowhere>", 1, true) ~= nil, true, "the typed name is shown as typed")
+reset(); eq(W.run("ngate ngate", send, out), false, "already there")
+reset(); eq(W.run("n;??", send, out), false, "unreadable typed route")
+eq(#sent, 0, "nothing sent on a bad request")
+
+---------------------------------------------------------------- reverse
+eq(table.concat(W.reverse("2 n;ne;path"), " "), "leave sw s s", "reverse flips order and steps")
+eq(W.reverse("n;charthur"), nil, "a step with no opposite cannot be reversed")
+eq(select(2, W.reverse("n;charthur")):find("charthur", 1, true) ~= nil, true, "the reason names the step")
+reset(); eq(W.run("wsh sgate", send, out), true, "reversed walk")
+eq(table.concat(sent, " "), "e e e e e e e e se", "reversed walk steps")
+eq(said[1]:find("(reversed)", 1, true) ~= nil, true, "reversed walk is labelled")
+reset(); eq(W.run("taryody ngate", send, out), true, "named exits reverse")
+eq(sent[1] .. " " .. sent[#sent], "leave ne", "path reverses to leave")
+reset(); eq(W.run("grove wedon", send, out), true, "direct walk")
+eq(said[1]:find("(reversed)", 1, true), nil, "a direct walk wins over a reversed one")
+reset(); eq(W.run("gydnia ngate", send, out), false, "unreversible walk is refused")
+eq(said[1]:find("charthur", 1, true) ~= nil, true, "refusal names the step")
+eq(#sent, 0, "nothing sent when a walk cannot be reversed")
+reset(); eq(W.run("statue1 keystone", send, out), false, "reversed empty walk")
+eq(said[1]:find("already there", 1, true) ~= nil, true, "reversed empty walk is already there")
+
+---------------------------------------------------------------- listings
+local function plain(m) return (m:gsub("<[%w_]+>", "")) end -- strips colour tags
+local function lines(m) local l = {} for x in (m .. "\n"):gmatch("(.-)\n") do l[#l + 1] = plain(x) end return l end
+local ten = {}
+for i = 1, 10 do ten[i] = string.rep(string.char(96 + i), 13) end
+eq(#W.columns(ten), 2, "ten 13-letter names fit in 5 columns, 2 rows")
+eq(#W.columns(ten)[1], 2 + 5 * 13 + 4 * 2, "a full row is 75 characters")
+eq(#W.columns({ "a", "b", "c" }), 1, "short lists use one row")
+eq(table.concat(W.columns({ "a", "b", "c", "d" }), "|"), "  a  b  c  d", "names read in order")
+local main, folded = W.fold({ gydnia = "x", statue6 = "x", ctc = "y" })
+eq(table.concat(main, ","), "ctc,gydnia", "a nickname is folded only when its main name is listed")
+eq(table.concat(folded, ","), "statue6 = gydnia", "folded names are listed as other names")
+main = W.fold({ ababank = "x", aba = "z" })
+eq(#main, 2, "a nickname with a different walk is not folded")
+
+reset(); W.run("", send, out)
+eq(lines(said[1])[2]:find("abarack", 1, true) ~= nil, true, "places are listed in columns")
+eq(said[1]:find("sgate = sungate", 1, true) ~= nil, true, "origin aliases are folded")
+reset(); W.run("ngate", send, out)
+eq(said[1]:find("statue6 = gydnia", 1, true) ~= nil, true, "nicknames are folded")
+eq(said[1]:find("back from ngate", 1, true) ~= nil, true, "reversed walks are listed")
+reset(); W.run("wsh", send, out)
+eq(said[1]:find("sungate", 1, true) ~= nil, true, "a destination lists where it can walk back to")
+eq(said[1]:find("from wsh:", 1, true), nil, "a destination has no direct walks")
+reset(); eq(W.run("ngate stat", send, out), false, "a filter lists and does not walk")
+eq(said[1]:find("statue5", 1, true) ~= nil and said[1]:find("hydra", 1, true) == nil, true, "filter keeps matches only")
+eq(#sent, 0, "a filter sends nothing")
+reset(); W.run("nin", send, out)
+eq(said[1]:find("nineveh", 1, true) ~= nil, true, "an unknown place lists places containing it")
+eq(levels[1], "err", "an unknown place is an error")
+
+local wide = {}
+local function measure(m)
+    for i, l in ipairs(lines(m)) do
+        if #l + (i == 1 and #"[walk] " or 0) > 80 then wide[#wide + 1] = l end
+    end
+end
+local tt = W.build()
+local places = { "" }
+for o, ds in pairs(tt) do places[#places + 1] = o; for d in pairs(ds) do places[#places + 1] = d end end
+for _, p in ipairs(places) do W.run(p, function() end, measure) end
+eq(#wide, 0, "no listing line is over 80 characters: " .. tostring(wide[1]))
+
+print(("walk: %d checks, %d failed"):format(count, fails))
+os.exit(fails == 0 and 0 or 1)

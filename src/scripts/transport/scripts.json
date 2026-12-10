@@ -1,0 +1,5 @@
+[
+  { "name": "routes", "isActive": "yes", "isFolder": "no" },
+  { "name": "walks", "isActive": "yes", "isFolder": "no" },
+  { "name": "walk", "isActive": "yes", "isFolder": "no" }
+]

@@ -1,0 +1,8 @@
+[
+  {
+    "name": "protections-line",
+    "isActive": "yes",
+    "isFolder": "no",
+    "patterns": [ { "pattern": "^", "type": "regex" } ]
+  }
+]
