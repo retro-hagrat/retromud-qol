@@ -51,8 +51,16 @@ eq(t.a.d, "n;s", "chain adds a new walk")
 eq(t.a.a, "", "chain keeps the empty self walk")
 eq(t.ghost, nil, "alias of an unknown origin is skipped")
 eq(t.x, nil, "chain with an unknown origin is skipped")
+-- a chain listed before the chain that gives its `from` new walks still gets them
+W.routes = { p = { q = "n" }, q = { r = "e" }, r = { s = "s" } }
+W.nicknames, W.originAliases = {}, {}
+W.chains = { { "p", "q" }, { "q", "r" } }
+t = W.build()
+eq(t.q.s, "e;s", "the later chain adds q to s")
+eq(t.p.s, "n;e;s", "and the earlier chain still passes it on")
 W.routes, W.nicknames, W.originAliases, W.chains = saved[1], saved[2], saved[3], saved[4]
-W.build()
+t = W.build()
+eq(t.scar and t.scar.wysoom ~= nil, true, "walk scar wysoom works (through scarngate and questor)")
 
 ---------------------------------------------------------------- run
 local sent, said, levels

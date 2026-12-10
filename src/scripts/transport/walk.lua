@@ -28,14 +28,20 @@ function W.build()
     for alias, o in pairs(W.originAliases) do t[alias] = t[o] end
     for name, dests in pairs(t) do dests[name] = "" end
     -- chain {to, from}: every walk from `from` also starts at `to`, by first walking to `from`.
-    -- An existing walk is replaced only by one with fewer steps.
-    for _, c in ipairs(W.chains) do
-        local to, from = t[c[1]], t[c[2]]
-        local base = to and to[c[2]]
-        if base and from then
-            for dest, route in pairs(from) do
-                local new = route == "" and base or (base == "" and route or base .. ";" .. route)
-                if not to[dest] or steps(new) < steps(to[dest]) then to[dest] = new end
+    -- An existing walk is replaced only by one with fewer steps. The chains are applied again until nothing
+    -- changes, so a chain gets the walks that a later chain adds to its `from`, whatever the order. This ends:
+    -- each change adds a destination or makes a walk shorter.
+    local changed = true
+    while changed do
+        changed = false
+        for _, c in ipairs(W.chains) do
+            local to, from = t[c[1]], t[c[2]]
+            local base = to and to[c[2]]
+            if base and from then
+                for dest, route in pairs(from) do
+                    local new = route == "" and base or (base == "" and route or base .. ";" .. route)
+                    if not to[dest] or steps(new) < steps(to[dest]) then to[dest] = new; changed = true end
+                end
             end
         end
     end

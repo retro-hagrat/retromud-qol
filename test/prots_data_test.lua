@@ -10,6 +10,14 @@ local d = H.build(rmqol.protDefs.generated, rmqol.protDefs.overrides)
 eq(d.errors, {}, "every definition loads")
 eq(#d.list, #rmqol.protDefs.generated, "none rejected")
 eq(#d.always, 0, "every pattern has an index key")
+-- two protections with the same name can never be told apart by the cast command (spec 17.3)
+local byLabel, same = {}, {}
+for _, def in ipairs(d.list) do
+    local k = def.label:lower()
+    if byLabel[k] then same[#same + 1] = byLabel[k] .. " = " .. def.id end
+    byLabel[k] = def.id
+end
+eq(same, {}, "no two protections share a name")
 
 -- Performance: average time per line, with every definition loaded. RMQOL_LINES can name a log of real play;
 -- shortcut: without one the lines are made up, in the rough shape of game output.

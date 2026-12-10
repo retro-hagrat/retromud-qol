@@ -2921,16 +2921,6 @@ rmqol.protDefs.generated = {
         },
     },
     {
-        id = "thin_blood_lf",
-        label = "Thin blood",
-        kind = "buff",
-        chant = "Oh divine Kali, thin the blood, quicken the heart, let it flow freely!",
-        self = {
-            on = { "^Your pulse quickens, your blood thins, Kali's blessing is upon you!" },
-            off = { "^Your pulse slows, your blood thickens, Kali's blessing fades\\." },
-        },
-    },
-    {
         id = "thumb_of_knowledge",
         label = "Thumb of knowledge",
         kind = "buff",
