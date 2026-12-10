@@ -42,8 +42,8 @@ about 210 protection spells.
     prot pssa                  read your party from the game (any pssa you send also updates it)
     prot                       what is on you and your party, with the time left
     prot self | prot <name>    one person
-    prot time <name> <s>|default|off   change how long a protection lasts
-    prot warn <name> <s>|default|off   change when the warning comes
+    prot time <name> <seconds>|default|off   change how long a protection lasts
+    prot warn <name> <seconds>|default|off   change when the warning comes
     prot reset [self|<name>]   forget protections, for example after you die
     prot unknown               messages it could not tell apart
     prot highlight on|off      colour the messages or not
@@ -76,8 +76,8 @@ The list is saved with your settings.
 
 ### For other packages
 
-Other packages can read the protections with `rmqol.prots.get()`, `rmqol.prots.defs()` and
-`rmqol.prots.watch()`, and listen for the `rmqol.onProt`, `rmqol.onParty` and `rmqol.onProtWatch` events. Check
+Other packages can read the protections with `rmqol.prots.get()`, `rmqol.prots.defs()`,
+`rmqol.prots.watch()` and `rmqol.prots.me()` (the name set with `prot name`, or nil), and listen for the `rmqol.onProt`, `rmqol.onParty` and `rmqol.onProtWatch` events. Check
 `rmqol.prots.contract` first. See `doc/prd/protections.md`, section 4.10.
 
 ## World transport

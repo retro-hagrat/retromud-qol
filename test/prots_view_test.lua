@@ -47,4 +47,11 @@ eq(all(V.unknown({ { line = "You protect yourself.", who = "self", cands = { "st
                      t = 40, pending = true } }, d, 100)),
    { "Unresolved lines (1)", "  1:00 ago  You protect yourself.", "      You: Stone Skin, Iron Will  (still pending)" },
    "unknown lines")
+
+-- cecho reads <b>, <i>, <u>, <s> and <o> (and their closing forms) as formatting, so help text must not hold them
+local tags = {}
+for _, h in ipairs(V.HELP) do
+    for t in h:gmatch("</?[biuso]>") do tags[#tags + 1] = t .. " in: " .. h end
+end
+eq(tags, {}, "help text has no cecho formatting tags")
 H.done()

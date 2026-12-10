@@ -345,7 +345,11 @@ version builds and tests it, but does not change the gui.
     it), `prot unwatch <name>` removes it and `prot watch` lists them with their numbers. A display may show
     only the first few (the gui shows 8), so the order is how the player chooses what is shown. It is
     saved with the settings (28) and empty until the player adds one. `rmqol.prots.watch()` returns the ids,
-    and `rmqol.onProtWatch(ids)` is raised when it changes.
+    and `rmqol.onProtWatch(ids)` is raised when it changes, and also after `prot name` sets the name (56),
+    so a display redraws the player's row.
+56. `rmqol.prots.me()` returns the player's name as set with `prot name` (35), or `nil` when it is not set
+    or the package has not started. It was added to contract 1, so a caller checks that it exists before
+    calling it.
 
 ## 5. Design
 

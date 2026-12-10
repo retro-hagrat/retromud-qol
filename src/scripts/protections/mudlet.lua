@@ -291,6 +291,7 @@ function P.cmd(args)
         if rest == "" then say("your name: " .. (A.settings.name or "not set")) return end
         A.settings.name, A.me = rest, rest:lower()
         saveSettings()
+        raiseEvent("rmqol.onProtWatch", P.watch()) -- a display redraws the player's row now (gui PROT-017)
         say("your name is " .. rest, "ok")
     elseif word == "pssa" then
         A.waitingPssa = true
@@ -319,6 +320,11 @@ function P.defs()
         out[id] = { id = d.id, label = d.label, kind = d.kind, duration = d.duration }
     end
     return out
+end
+
+-- The name set with `prot name` (requirement 56), or nil.
+function P.me()
+    return A.started and A.settings.name or nil
 end
 
 local function loadSaved(name)

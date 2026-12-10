@@ -20,7 +20,8 @@ The folder is `retromud-mudlet-qol`; the built package is `retromud-qol.mpackage
 - Output colours come from `src/scripts/core/colors.lua` (the "night sky" scheme). Print with
   `rmqol.say(tag, text, level)` and colour parts with `rmqol.c(role, text)`. Never write a colour name in other
   code. `cecho` has no escape for `<`: text in angle brackets that is not a colour name prints as it is, so do
-  not double it.
+  not double it. But `cecho` reads `<b>`, `<i>`, `<u>`, `<s>` and `<o>` (and `</b>` and so on) as bold, italic,
+  underline, strikethrough and overline: never print those in text. Write `<seconds>`, not `<s>`.
 - `@VERSION@` in a source file is replaced with the `mfile` version at build time.
 - `./build.sh` builds `dist/retromud-qol.mpackage`. `sh test/run.sh` runs the unit tests (`test/*_test.lua`,
   plain Lua with fake Mudlet functions). The protections tests need `lrexlib-pcre2`, the regex library of

@@ -99,8 +99,8 @@ end
 V.HELP = {
     "prot                       every protection tracked",
     "prot self | prot <name>    one person",
-    "prot time <name> <s>|default|off   duration of a protection",
-    "prot warn <name> <s>|default|off   warning time before the end",
+    "prot time <name> <seconds>|default|off   duration of a protection",
+    "prot warn <name> <seconds>|default|off   warning time before the end",
     "prot reset [self|<name>]   forget protections",
     "prot name <name>           your character's name",
     "prot pssa                  read the party list from the game",
