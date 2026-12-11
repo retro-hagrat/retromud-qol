@@ -8,7 +8,8 @@ rmqol.protlib.defs = D
 D.SIDES = { "self", "party" }
 D.PHASES = { "on", "warn", "off", "active" }
 local PHASE = { on = true, warn = true, off = true, active = true }
-local COPIED = { "label", "kind", "duration", "warn", "chant", "refresh", "clears", "maxAge", "handle" }
+local COPIED = { "label", "kind", "duration", "warn", "chant", "refresh", "clears", "maxAge", "handle", "hidden" }
+local HIDDEN = { all = true, self = true, party = true }
 
 local function copyPatterns(sides)
     local out = {}
@@ -93,6 +94,7 @@ local function check(d, compile, compiled)
     end
     if d.handle ~= nil and type(d.handle) ~= "function" then return "handle must be a function" end
     if d.chant ~= nil and (type(d.chant) ~= "string" or d.chant == "") then return "chant must be text" end
+    if d.hidden ~= nil and not HIDDEN[d.hidden] then return "hidden must be all, self or party" end
     if not d.self and not d.party then return "needs self or party patterns" end
     for _, side in ipairs(D.SIDES) do
         for ph, list in pairs(d[side] or {}) do
@@ -232,6 +234,13 @@ function D.build(generated, overrides, compile)
         end
     end
     return { list = out, byId = byId, errors = errors, entries = entries, index = index, always = always }
+end
+
+-- Whether records of this protection on `who` are kept (spec requirement 2, `hidden`). A hidden protection still
+-- takes part in matching and resolving, so that its casts are not taken for another protection's.
+function D.shown(d, who)
+    local h = d and d.hidden
+    return not (h == "all" or (h == "self" and who == "self") or (h == "party" and who ~= "self"))
 end
 
 -- Whether the player can see an `off` line for this protection on `who` (spec requirement 21).

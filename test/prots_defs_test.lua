@@ -17,19 +17,27 @@ local bad = {
     { id = "bad_regex", label = "x", kind = "buff", self = { on = { "^(unclosed" } } },
     { id = "bad_phase", label = "x", kind = "buff", self = { start = { "^x" } } },
     { id = "neg_time", label = "x", kind = "buff", duration = -5, self = { on = { "^x" } } },
+    { id = "bad_hidden", label = "x", kind = "buff", hidden = "yes", self = { on = { "^x" } } },
     { id = "good", label = "Good", kind = "buff", self = { on = { "^Good things\\." } } },
     { id = "good", label = "Again", kind = "buff", self = { on = { "^Again\\." } } },
 }
 local r = H.build(bad)
 eq(#r.list, 1, "only the good definition loads")
-eq(#r.errors, 8, "one error per bad definition")
+eq(#r.errors, 9, "one error per bad definition")
 eq(r.errors[1], "good: id used twice", "a reused id is named")
 local text = table.concat(r.errors, "\n")
 for _, want in ipairs({ "Bad Id: id must be", "no_kind: kind", "no_who: party pattern without",
                         "no_sides: needs self or party", "bad_regex: pattern does not compile",
-                        "bad_phase: self.start is not a phase", "neg_time: duration must be" }) do
+                        "bad_phase: self.start is not a phase", "neg_time: duration must be",
+                        "bad_hidden: hidden must be all, self or party" }) do
     eq(text:find(want, 1, true) ~= nil, true, "error: " .. want)
 end
+
+-- hidden (requirement 2): which records are kept
+local D = H.L.defs
+eq({ D.shown({}, "self"), D.shown({ hidden = "all" }, "self"), D.shown({ hidden = "self" }, "self"),
+     D.shown({ hidden = "self" }, "Bob"), D.shown({ hidden = "party" }, "Bob") }, { true, false, false, true, false },
+   "shown: none, all, self, self for others, party")
 
 -- overrides (requirement 7)
 local o = H.build(nil, {

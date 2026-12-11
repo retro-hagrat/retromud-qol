@@ -6,7 +6,7 @@ local H = dofile(root .. "/test/prots_lib.lua")(root)
 local L, eq = H.L, H.eq
 local M, R, S, T = L.match, L.resolve, L.state, L.store
 
--- steps: { t, line = "..." } | { t, sent = "cast ..." } | { t, reset = "self"|name|"all" } |
+-- steps: { t, line = "..." } | { t, reset = "self"|name|"all" } |
 --        { t, party = { names } } | { t } (only the clock). Returns the changes as "t who id state cause".
 local function run(steps, o)
     o = o or {}
@@ -26,9 +26,7 @@ local function run(steps, o)
         local t = st[1]
         R.tick(r, t)
         log(S.tick(s, t), t)
-        if st.sent then
-            R.sent(r, st.sent, t)
-        elseif st.reset then
+        if st.reset then
             log(S.reset(s, st.reset ~= "all" and st.reset or nil), t)
             R.reset(r, st.reset ~= "all" and st.reset or nil)
         elseif st.party then
@@ -54,33 +52,12 @@ local SHARED_OFF = {
 }
 
 ---------------------------------------------------------------- the four ambiguity rules (requirement 17)
-eq(run({ { 0, sent = "cast stone skin" }, { 0.5, line = "Your skin turns to stone." },
+eq(run({ { 0, line = "You chant 'Rock and stone!.'" }, { 0.5, line = "Your skin turns to stone." },
          { 0.6, line = "You protect yourself." } }),
    { "0.5 self stone_skin on message" }, "one cast prints one change")
-
-eq(run({ { 0, sent = "cast iron will" }, { 0.5, line = "You protect yourself." } }),
-   { "0.5 self iron_will on message" }, "command resolves a shared line")
-eq(run({ { 0, sent = "INVOKE   Iron   Will" }, { 0.5, line = "You protect yourself." } }),
-   { "0.5 self iron_will on message" }, "invoke, any case and spacing")
-eq(run({ { 0, sent = "cast iron" }, { 0.5, line = "You protect yourself." }, { 3 } }),
-   {}, "short names do not count")
-eq(run({ { 0, sent = "cast iron will" }, { 4, line = "You protect yourself." } }),
-   { "4 self iron_will on message" }, "a command counts during the cast's concentration")
-eq(run({ { 0, sent = "cast iron will" }, { 31, line = "You protect yourself." }, { 34 } }),
-   {}, "a command older than 30 s does not count")
-eq(run({ { 0, sent = "cast iron will" }, { 4, line = "You protect yourself." }, { 20, line = "Alice protects you." }, { 23 } }),
-   { "4 self iron_will on message" }, "a command settles one on line per person, not a later cast by someone else")
-eq(run({ { 0, sent = "cast iron will at andy" }, { 0.5, line = "You protect yourself." } }),
-   { "0.5 self iron_will on message" }, "the player's own name as target")
-eq(run({ { 0, sent = "cast iron will at bob" }, { 0.5, line = "You protect Bob." } }),
-   { "0.5 Bob iron_will on message" }, "target agrees with who")
-eq(run({ { 0, sent = "cast iron will at carol" }, { 0.5, line = "You protect Bob." }, { 3 } }),
-   {}, "target disagrees: not resolved by the command")
-eq(run({ { 0, sent = "cast iron will at party" }, { 0.2, line = "You protect Bob." },
-         { 0.3, line = "You protect Alice." }, { 0.4, line = "You protect yourself." } }),
-   { "0.2 Bob iron_will on message", "0.3 Alice iron_will on message", "0.4 self iron_will on message" },
-   "a party cast covers everyone")
-eq(run({ { 0, sent = "cast stop" }, { 0.5, line = "You protect yourself." }, { 3 } }), {}, "cast stop is not a cast")
+eq(run({ { 0, line = "You protect yourself." }, { 3 }, { 50, line = "The protection of Stone Skin wears off." } }),
+   { "0 self stone_skin on message", "50 self stone_skin off message" },
+   "no chant and no line of its own: the shared line waits for the spell's own end line (17.5; typed commands are not read, 17.3)")
 
 eq(run({ { 0, line = "You chant 'Rock and stone!.'" }, { 0.1, line = "You protect yourself." } }),
    { "0.1 self stone_skin on message" }, "chant: your own")
@@ -92,9 +69,8 @@ eq(run({ { 0, line = "Alice chants 'Iron in the blood and iron" }, { 0.1, line =
    { "0.2 Bob iron_will on message" }, "chant: a wrapped chant matches by its start")
 eq(run({ { 0, line = "Alice chants 'Iron'" }, { 0.1, line = "Alice protects Bob." }, { 3 } }),
    {}, "chant: too short a start does not count")
-eq(run({ { 0, sent = "cast iron will" }, { 4, line = "Alice chants 'Rock and stone!.'" },
-         { 4.1, line = "Alice protects you." } }),
-   { "4.1 self stone_skin on message" }, "chant beats a command: someone else's spell landed on you")
+eq(run({ { 4, line = "Alice chants 'Rock and stone!.'" }, { 4.1, line = "Alice protects you." } }),
+   { "4.1 self stone_skin on message" }, "someone else's chant resolves their spell landing on you")
 eq(run({ { 0, line = "You chant 'Rock and stone!.'" }, { 6, line = "You protect yourself." }, { 9 } }),
    {}, "a chant older than 5 s does not count")
 eq(run({ { 0, line = "Alice chants 'Rock and stone!.'" }, { 0.1, line = "Bob chants 'Iron in the blood and iron in the bone, I stand.'" },
@@ -141,12 +117,12 @@ eq(run({ { 0, line = "Your skin turns to stone." }, { 400 } }),
 eq(run({ { 0, line = "Alice protects Bob." }, { 0.1, line = "Your skin turns to stone." }, { 304 } }),
    { "0.1 self stone_skin on message", "304 self stone_skin falling timer", "304 self stone_skin overdue timer" },
    "the shared party line is held, then pending")
-eq(run({ { 0, sent = "cast stone skin at bob" }, { 0.5, line = "You protect Bob." }, { 301 } }),
+eq(run({ { 0, line = "You chant 'Rock and stone!.'" }, { 0.5, line = "You protect Bob." }, { 301 } }),
    { "0.5 Bob stone_skin on message", "301 Bob stone_skin falling timer", "301 Bob stone_skin off timer" },
    "party: no off line can be seen, so the timer ends it")
 eq(run({ { 10, line = "Iron Will on Bob is near failing." }, { 30 } }),
    { "10 Bob iron_will falling message", "30 Bob iron_will off timer" }, "a warning creates a missing record")
-eq(run({ { 0, sent = "cast iron will at bob" }, { 0.5, line = "You protect Bob." },
+eq(run({ { 0, line = "You chant 'Iron in the blood and iron in the bone, I stand.'" }, { 0.5, line = "You protect Bob." },
          { 100, line = "Iron Will on Bob is near failing." }, { 120 } }),
    { "0.5 Bob iron_will on message", "100 Bob iron_will falling message", "120 Bob iron_will off timer" },
    "a warning corrects the end time (protwish, lag)")
@@ -176,11 +152,31 @@ eq(run({ { 0, line = "Your skin turns to stone." }, { 100 } }, { settings = { du
 eq(run({ { 0, line = "Your skin turns to stone." }, { 3599 } }, { settings = { duration = { stone_skin = false } } }),
    { "0 self stone_skin on message" }, "timer off: no deadlines until maxAge")
 
+---------------------------------------------------------------- hidden protections (requirement 2, `hidden`)
+-- Phantom has no chant and shares Stone Skin's start line, like phantom wings and eagle wings. It is hidden, so it
+-- never gets a record, but its casts must not be credited to Stone Skin.
+local PHANTOM = { overrides = { phantom = { label = "Phantom", kind = "buff", hidden = "all",
+    self = { on = { "^Your skin turns to stone\\." }, off = { "^Phantom fades\\." } } } } }
+eq(run({ { 0, line = "Your skin turns to stone." }, { 3 } }, PHANTOM), {},
+   "a line shared with a hidden spell is not credited to the visible one")
+eq(run({ { 0, line = "Your skin turns to stone." }, { 3 }, { 60, line = "Phantom fades." } }, PHANTOM), {},
+   "the hidden spell's own line settles it, with no record")
+eq(run({ { 0, line = "Your skin turns to stone." }, { 3 }, { 60, line = "The protection of Stone Skin wears off." } }, PHANTOM),
+   { "0 self stone_skin on message", "60 self stone_skin off message" }, "the visible spell's own line settles it as before")
+eq(run({ { 0, line = "You chant 'Rock and stone!.'" }, { 0.5, line = "Your skin turns to stone." } }, PHANTOM),
+   { "0.5 self stone_skin on message" }, "the chant still names the visible spell")
+local HALF = { overrides = { stone_skin = { hidden = "party" } } }
+eq(run({ { 0, line = "You chant 'Rock and stone!.'" }, { 0.2, line = "You protect Bob." },
+         { 0.3, line = "You protect yourself." } }, HALF),
+   { "0.3 self stone_skin on message" }, "hidden = party: kept on the player, not on others")
+eq(run({ { 0, line = "You chant 'Rock and stone!.'" }, { 0.2, line = "You protect Bob." } }),
+   { "0.2 Bob stone_skin on message" }, "(without hidden, the same cast is kept on Bob)")
+
 ---------------------------------------------------------------- who and the party list (15, 31, 36)
 eq(run({ { 0, line = "Stone Skin on Carol is near failing." } }), {}, "not in the party: nothing")
 eq(run({ { 0, party = { "Bob", "Alice", "Carol" } }, { 1, line = "Stone Skin on Carol is near failing." } }),
    { "1 Carol stone_skin falling message" }, "a new party member is tracked")
-eq(run({ { 0, sent = "cast stone skin at bob" }, { 0.5, line = "You protect Bob." }, { 1, party = { "Alice" } },
+eq(run({ { 0, line = "You chant 'Rock and stone!.'" }, { 0.5, line = "You protect Bob." }, { 1, party = { "Alice" } },
          { 2, line = "Stone Skin on Bob is near failing." }, { 281 }, { 301 } }),
    { "0.5 Bob stone_skin on message", "281 Bob stone_skin falling timer", "301 Bob stone_skin off timer" },
    "someone who left keeps the record, but new lines about them are dropped")

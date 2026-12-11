@@ -35,8 +35,8 @@ The walks are in `src/scripts/transport/walks.lua`.
 ## Protections
 
 The package tracks your protections (buffs) and debuffs, and those of your party, from the game's messages.
-It prints a line when one goes on, is about to fall, or ends, and colours the message that caused it. It knows
-about 210 protection spells.
+It prints a line when one goes on, is about to fall, or ends, and colours the message that caused it. It tracks
+about 180 protection spells.
 
     prot name <name>           tell it your character's name (do this once)
     prot pssa                  read your party from the game (any pssa you send also updates it)
@@ -56,8 +56,10 @@ corrected from the warning. Many spells last a time that depends on the caster's
 so their times are often estimates.
 
 Some messages are the same for many spells, for example `You protect yourself.`. The package tells them apart
-from the spell you cast, from the chant, from the messages around them, or from a later warning. What it cannot
-tell apart is listed by `prot unknown`. Please report those lines. A message that names the whole party in one
+from the chant, from the messages around them, or from a later warning. It only reads the game's output, never
+what you type. About 30 spells have no chant and no message of their own, so they cannot be told apart from
+other spells when they start; those are not tracked (for example the resist-element spells, the masks and
+scarab). What it cannot tell apart is listed by `prot unknown`. Please report those lines. A message that names the whole party in one
 line, such as protect party's "Ann, Bob and Cy glow purple for a moment.", counts for each person in it.
 
 Your party list comes from `pssa`. Only people in it are tracked, so run `prot pssa` after the party changes.

@@ -1,29 +1,21 @@
--- protections/resolve: raw hits -> resolved hits (spec requirement 17). Holds the last cast command, the 2 s
+-- protections/resolve: raw hits -> resolved hits (spec requirement 17). Holds the recent chants, the 2 s
 -- neighbour window, the pending `on` hits and the list of unresolved lines. Plain Lua: time and state are
--- arguments.
+-- arguments. It never sees what the player types: only game lines.
 rmqol = rmqol or {}
 rmqol.protlib = rmqol.protlib or {}
 local R = {}
 rmqol.protlib.resolve = R
 
-R.COMMAND = 30     -- seconds a cast command stays relevant: casting takes a few rounds of concentration
 R.NEIGHBOUR = 2    -- seconds before or after for a unique line
 R.CHANT = 5        -- seconds a chant line stays relevant: the result follows it at once
 R.CHANT_MIN = 10   -- characters a wrapped chant line must show to match the start of a chant
 R.PENDING = 900    -- seconds an `on` hit waits for later evidence when no candidate has a duration
 R.UNKNOWN = 50     -- unresolved lines kept
 
-local function norm(s) return (s:lower():gsub("%s+", " "):match("^%s*(.-)%s*$")) end
 
 -- defs: the result of defs.build.
 function R.new(defs)
-    local labels = {}
-    for _, d in ipairs(defs.list) do
-        local l = norm(d.label)
-        labels[l] = labels[l] or {}
-        table.insert(labels[l], d.id)
-    end
-    return { defs = defs, labels = labels, cmd = nil, chants = {}, recent = {}, held = {}, pending = {}, unknown = {} }
+    return { defs = defs, chants = {}, recent = {}, held = {}, pending = {}, unknown = {} }
 end
 
 -- A chant line (match.chant). The game adds a full stop after the chant; a wrapped line shows only its
@@ -40,18 +32,6 @@ function R.chanted(r, text, whole, now)
     if #ids > 0 then table.insert(r.chants, { ids = ids, t = now }) end
 end
 
--- A command the player sent (sysDataSendRequest). Only `cast` and `invoke` matter (spec 17.2).
-function R.sent(r, command, now)
-    local verb, rest = command:match("^%s*(%a+)%s+(.-)%s*$")
-    if not verb or (verb:lower() ~= "cast" and verb:lower() ~= "invoke") then return end
-    rest = norm(rest)
-    if rest == "stop" then return end
-    local spell, target = rest, nil
-    local s, e = rest:find(".* at ") -- the last " at "
-    if s then spell, target = rest:sub(1, e - 4), rest:sub(e + 1) end
-    r.cmd = { ids = r.labels[norm(spell)] or {}, target = target, t = now, used = {} }
-end
-
 local function set(list)
     local s = {}
     for _, v in ipairs(list) do s[v] = true end
@@ -60,27 +40,6 @@ end
 
 local function only(list)
     return #list == 1 and list[1] or nil
-end
-
--- The candidate the command names, if it was sent within 30 s, its target agrees with who, and it has not
--- yet settled an `on` line for this person (one cast puts one protection on each person).
-local function byCommand(r, cands, who, now, q)
-    local c = r.cmd
-    if not c or now - c.t > R.COMMAND or now < c.t or c.used[who:lower()] then return nil end
-    local t = c.target
-    local agrees
-    if t == nil or t == "me" or t == "self" or (q.me and t == q.me) then
-        agrees = who == "self"
-    elseif t == "party" then
-        agrees = true -- the player or anyone in the party list; others were dropped by match
-    else
-        agrees = who ~= "self" and t == who:lower()
-    end
-    if not agrees then return nil end
-    local inC = set(cands)
-    local hit = {}
-    for _, id in ipairs(c.ids) do if inC[id] then hit[#hit + 1] = id end end
-    return only(hit)
 end
 
 local function byState(cands, who, phases, q)
@@ -239,11 +198,7 @@ function R.feed(r, hits, now, q, line)
             table.insert(r.recent, { who = who, id = id, t = now })
         else
             local id = byState(g.cands, who, g.phases, q) or byChant(r, g.cands, now)
-            if not id then
-                id = byCommand(r, g.cands, who, now, q)
-                if id and g.phases.on then r.cmd.used[who:lower()] = true end
-            end
-            id = id or byNeighbour(r, g.cands, who, now)
+                or byNeighbour(r, g.cands, who, now)
             if id then
                 for _, x in ipairs(pick(g.hits, id, now)) do out[#out + 1] = x end
             else

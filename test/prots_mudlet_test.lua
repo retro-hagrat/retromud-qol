@@ -93,10 +93,14 @@ raiseEvent("sysLoadEvent")
 local P = rmqol.prots
 eq(P.contract, 1, "contract 1")
 eq(#eventsNamed("rmqol.onProtsReady"), 1, "ready event")
-eq(count(handlers), 6, "lifecycle uninstall + load + install + send + disconnect + exit handlers")
+eq(count(handlers), 5, "lifecycle uninstall + load + install + disconnect + exit handlers; nothing reads typed commands")
+for _, h in pairs(handlers) do eq(h.event ~= "sysDataSendRequest", true, "no handler sees what the player types") end
 eq(P.get(), {}, "nothing tracked yet")
 eq(P.me(), nil, "me() is nil before prot name")
 eq(P.defs().stone_skin, { id = "stone_skin", label = "Stone Skin", kind = "buff", duration = 300 }, "defs()")
+P.engine.defs.byId.stone_skin.hidden = "all"
+eq(P.defs().stone_skin, nil, "defs() leaves out a protection hidden everywhere")
+P.engine.defs.byId.stone_skin.hidden = nil
 
 ---------------------------------------------------------------- lines, events, highlighting
 P.cmd("name Andy")
@@ -111,10 +115,10 @@ eq(eventsNamed("rmqol.onProt")[1], { "rmqol.onProt", "self", "stone_skin", "on",
 eq(colours[#colours], "spring_green", "matched line highlighted green")
 eq(P.get("self").stone_skin.endsAt, 1300, "get: endsAt")
 
-raiseEvent("sysDataSendRequest", "cast iron will")
+feed("You chant 'Iron in the blood and iron in the bone, I stand.'")
 clock = 1000.5
 feed("You protect yourself.")
-eq(last(), "[prot] You: Iron Will on (10:00)", "the command resolves a shared line")
+eq(last(), "[prot] You: Iron Will on (10:00)", "the chant resolves a shared line")
 feed("Nothing happens.")
 eq(last(), "[prot] You: Iron Will on (10:00)", "other lines print nothing")
 
@@ -247,7 +251,7 @@ install()
 raiseEvent("sysInstallPackage", "retromud-qol")
 install()
 raiseEvent("sysInstallPackage", "retromud-qol")
-eq(count(handlers), 6, "installing twice does not stack handlers")
+eq(count(handlers), 5, "installing twice does not stack handlers")
 local n = #eventsNamed("rmqol.onProt")
 feed("Your flesh begins to rot.")
 eq(#eventsNamed("rmqol.onProt") - n, 1, "a line raises one event after two installs")

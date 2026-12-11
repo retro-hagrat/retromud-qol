@@ -105,6 +105,9 @@ How to do it:
 - Copy the pattern in `retromud-mudlet-gui/src/scripts/core/lifecycle.lua`. It saves handler IDs, stops
   modules in reverse order, kills its handlers, and then clears its global.
 - Aliases call functions in `rmqol`. Keep logic out of the alias body.
+- Never read what the player types: no `sysDataSendRequest` handler, and no alias that catches game commands
+  such as `cast` to see them. Mudlet's package repository flags `sysDataSendRequest` for manual review, and our
+  first submission with one was closed (2026-12-11). Work from the game's output instead.
 
 ### Testing uninstall
 

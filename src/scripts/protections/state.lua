@@ -132,6 +132,7 @@ end
 function S.apply(s, h)
     local out = {}
     local d = s.defs.byId[h.id]
+    if d and not rmqol.protlib.defs.shown(d, h.who) then return out end -- hidden: resolved, but no record
     if d and d.handle then
         local ok, res = pcall(d.handle, h, { get = function(who, id) return (find(s, who, id)) end })
         if not ok then

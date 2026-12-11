@@ -317,7 +317,7 @@ end
 function P.defs()
     local out = {}
     for id, d in pairs(A.defs and A.defs.byId or {}) do
-        out[id] = { id = d.id, label = d.label, kind = d.kind, duration = d.duration }
+        if d.hidden ~= "all" then out[id] = { id = d.id, label = d.label, kind = d.kind, duration = d.duration } end
     end
     return out
 end
@@ -373,7 +373,6 @@ function P.start()
     A.started = true
     for _, id in ipairs(A.handlers or {}) do killAnonymousEventHandler(id) end
     A.handlers = {
-        rmqol.on("sysDataSendRequest", function(_, command) L.resolve.sent(A.resolve, command, now()) end),
         rmqol.on("sysDisconnectionEvent", saveNow),
         rmqol.on("sysExitEvent", saveNow),
     }

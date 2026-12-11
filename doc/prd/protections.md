@@ -67,11 +67,12 @@ The first version does not include:
    | Field | Required | Meaning |
    |---|---|---|
    | `id` | yes | Unique, lowercase, no spaces. Used in commands and events. |
-   | `label` | yes | Name shown to the player. The cast command uses it too (requirement 17). |
+   | `label` | yes | Name shown to the player. |
    | `kind` | yes | `buff` or `debuff`. |
    | `duration` | no | Seconds the protection lasts, from the spell source. |
    | `warn` | no | Seconds before the end when the game warns. For the protection template this is 20, and only when the duration is over 25. |
    | `chant` | no | The spell's chant (`set_spell_chant` in the source), as in `You chant '<chant>.'` (requirement 17). |
+   | `hidden` | no | `all`, `self` or `party`: keep no records for this protection (on anyone, on the player, or on others). Its patterns still take part in matching and resolving, so its casts are not credited to another protection. The exporter sets it for a side that cannot start a record by itself (17.3). |
    | `self` | no | Patterns about the player: `{ on = {...}, warn = {...}, off = {...}, active = {...} }`. |
    | `party` | no | Patterns about someone else, same shape. |
 
@@ -161,16 +162,12 @@ The first version does not include:
        full stop. A long chant wraps, so a line without the closing quote matches every chant that starts
        with its text, if it shows at least 10 characters. Anyone's chant counts, so this also resolves casts
        by party members. Chants are unique among the protection template spells.
-    3. **Command:** the last cast command the player sent (Mudlet `sysDataSendRequest`) within 30 s before the
-       line names one of the candidates, and has not yet settled an `on` line for this person. (Casting takes
-       a few rounds of concentration, so the result comes seconds after the command; one cast puts one
-       protection on each person, so a later `on` line about them is not from this cast.) A cast command is `cast <spell> [at <target>]` for a hermetic spell
-       (game help) or `invoke <spell> [at <target>]` for a spiritual one (game help).
-       Either verb counts for any candidate, so definitions need no field for the spell type. `<spell>` is the text before the last ` at `, or the
-       whole rest of the command without one. It names a candidate when it equals the candidate's label,
-       ignoring case and repeated spaces. `cast stop` and `invoke stop` are not casts. The target must agree with `who`: no
-       target, `me`, `self` or the player's name means `self`, `party` means the player or anyone in the
-       party list, and any other target must equal `who`, ignoring case.
+    3. **Command:** removed (2026-12-11). The package does not read what the player types: Mudlet's package
+       repository flags a `sysDataSendRequest` handler, and the maintainers closed the first submission
+       without a comment. A spell side that has no chant and no start line of its own could then only be
+       settled by rule 5, when it is about to end, which is of little use. The exporter marks such sides
+       `hidden` (requirement 2): they stay in the data so that their casts are not credited to another
+       protection, but no record is kept for them. The numbers of the other rules stay as they were.
     4. **Neighbour line:** a unique line for one of the candidates and the same person arrives within 2 s
        before or after it. The ambiguous hit is held for up to 2 s while waiting.
     5. **Later evidence** (`on` hits only): the hit stays pending. If a unique `warn`, `off` or `active` hit
@@ -432,9 +429,7 @@ Resolved:
 - `prot` is not a game command, so the package can use it.
 - There are two types of spell: hermetic spells use `cast <spell> [at <target>]` and spiritual spells use
   `invoke <spell> [at <target>]`. `cast stop` and `invoke stop` stop the current action (game help).
-  The spell must be given by its full name: short names do not work, so the command rule (17.3) compares the
-  whole name with the label. The protection
-  template already branches on this (`casttype == HERMETIC`).
+  The package does not read these commands (17.3 was removed); the chant tells spells apart instead.
 - Names in protection messages match `pssa` names. Possessive `'s` is handled in requirement 15.
 - One line can mean `off` for one protection and `on` for another: all resolved hits are applied (18).
 - The first protections come from the generated data: the 98 spells of the protection template, with patterns
