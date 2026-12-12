@@ -120,6 +120,7 @@ These exits have no alias:
 
 `req` and `rmob` look up equipment on [retroeq.com](https://retroeq.com). `req` searches for items by name.
 `rmob` searches for the items that a mob carries. You need Mudlet 4.10 or newer.
+These commands are a rewrite of a script by Froggy. See Credits at the end of this file.
 
 ### Look up an item or a mob
 
@@ -181,7 +182,10 @@ profile, so that an update does not lose them. Delete that folder to remove them
 ## Credits
 
 The named walks, their nicknames, the idea of building walks on top of other walks, and reverse walks come from
-Froggy's movement scripts. `req` and `rmob` follow Froggy's "EQ lookup commands for Mudlet".
+Froggy's movement scripts.
+
+`req` and `rmob` are a rewrite of Froggy's "EQ lookup commands for Mudlet" (version 0.7). The idea, the commands
+and the retroeq.com query come from that script.
 
 ## Build
 
