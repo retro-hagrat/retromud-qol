@@ -1,0 +1,5 @@
+[
+  { "name": "req", "isActive": "yes", "isFolder": "no", "regex": "^req(?: (.*))?$" },
+  { "name": "rmob", "isActive": "yes", "isFolder": "no", "regex": "^rmob(?: (.*))?$" },
+  { "name": "reqset", "isActive": "yes", "isFolder": "no", "regex": "^reqset(?: (.*))?$" }
+]

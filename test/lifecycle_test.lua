@@ -41,6 +41,25 @@ rmqol.on("sysLoadEvent", function() end)
 dofile(path)
 eq(live(), 1, "rerun kills old handlers instead of stacking them")
 
+-- qol / qol help
+local printed = {}
+function cecho(t) printed[#printed + 1] = t end
+dofile(root .. "/src/scripts/core/colors.lua")
+rmqol.addHelp("zed <x>", "last")
+rmqol.addHelp("abc", "first")
+rmqol.addHelp("abc", "first, replaced")
+rmqol.help()
+local all = table.concat(printed)
+eq(all:find("qol help", 1, true) ~= nil, true, "qol points to qol help")
+eq(all:find("zed", 1, true), nil, "qol alone lists no commands")
+printed = {}
+rmqol.help(" help ")
+all = table.concat(printed):gsub("<[%a_]+>", "")
+eq(all:find("abc +first, replaced") ~= nil, true, "help lists a command, a rerun replaces its line")
+eq(all:find("abc", 1, true) < all:find("zed", 1, true), true, "help is sorted")
+eq(select(2, all:gsub("abc", "")), 1, "a command is listed once")
+cecho = nil -- the fake is ours, not a leak of the package
+
 fire("sysUninstallPackage", "retromud-mapper")
 eq(type(rmqol), "table", "another package's uninstall is ignored")
 

@@ -23,8 +23,26 @@ function rmqol.stop()
     rmqol.ids = {}
 end
 
-function rmqol.help()
-    rmqol.say("rmqol", rmqol.name .. " " .. rmqol.c("dim", rmqol.version))
+-- Each module lists its commands here, so `qol help` cannot drift from what is installed. Keyed by command,
+-- so a rerun of a module's script replaces its line.
+rmqol.helps = rmqol.helps or {}
+function rmqol.addHelp(cmd, text)
+    rmqol.helps[cmd] = text
+end
+
+-- `qol` prints the version, `qol help` lists the commands.
+function rmqol.help(arg)
+    rmqol.say("qol", rmqol.name .. " " .. rmqol.c("dim", rmqol.version))
+    if (arg or ""):match("^%s*help%s*$") then
+        local cmds = {}
+        for cmd in pairs(rmqol.helps) do cmds[#cmds + 1] = cmd end
+        table.sort(cmds)
+        for _, cmd in ipairs(cmds) do
+            _G.cecho(("  %s %s\n"):format(rmqol.c("name", ("%-26s"):format(cmd)), rmqol.helps[cmd]))
+        end
+    else
+        rmqol.say("qol", "type " .. rmqol.c("highlight", "qol help") .. " for the commands", "dim")
+    end
 end
 
 rmqol.stop()

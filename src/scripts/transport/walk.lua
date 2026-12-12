@@ -3,6 +3,8 @@
 rmqol = rmqol or {}
 rmqol.walks = rmqol.walks or {}
 local W = rmqol.walks
+rmqol.addHelp("walk [<from> [<to>]]", "walk a named route, or list the places and walks")
+rmqol.addHelp("wt [<exit> <name>]", "walk to a world exit; wt alone lists them")
 
 local function copy(t)
     local c = {}

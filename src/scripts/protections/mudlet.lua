@@ -8,6 +8,7 @@ local L = rmqol.protlib
 local P = {}
 rmqol.prots = P
 P.contract = 1
+rmqol.addHelp("prot [self|<name>]", "protections and debuffs of you and your party; prot help for more")
 
 local SAVE_DELAY = 5
 local A = {} -- the running engine: defs, state, resolve, settings, party

@@ -12,7 +12,7 @@ The folder is `retromud-mudlet-qol`; the built package is `retromud-qol.mpackage
 - Group items by topic in subfolders. To add a group, list it in the parent's json as
   `{ "name": "<group>", "isFolder": "yes", "isActive": "yes" }` and create `<group>/aliases.json` (or
   `triggers.json`) next to it. Alias groups so far: `speedwalk`, `guilds`, `world-transport`,
-  `protections`. Trigger groups: `protections`.
+  `protections`, `eq`. Trigger groups: `protections`.
 - `src/scripts/core/lifecycle.lua` owns the `rmqol` global. Register every event handler with `rmqol.on` so
   that uninstall kills it.
 - Walk data is in `src/scripts/transport/walks.lua` (named walks, from Froggy, credited in `README.md`) and
@@ -55,7 +55,7 @@ Build only specs with status `agreed`. When a spec is built, set its status to `
   must survive a reinstall need a different folder, and that choice must be deliberate and documented here.
 - Deliberate exception: player settings go in `getMudletHomeDir() .. "/retromud-qol-settings"`, because a
   package update is an uninstall and would lose them. Uninstall leaves this folder, and `README.md` tells
-  players how to remove it. So far it holds `prots_settings.lua` and `prots_party.lua`.
+  players how to remove it. So far it holds `prots_settings.lua`, `prots_party.lua` and `eq_settings.lua`.
 
 ### 2. Working with the other retromud packages
 

@@ -2,7 +2,8 @@
 
 Quality-of-life aliases and triggers for [RetroMUD](https://www.retromud.org).
 
-Type `qol` in Mudlet to check that the package is installed. It prints the package version.
+Type `qol` in Mudlet to check that the package is installed. It prints the package version. Type `qol help` to
+see a list of the commands that the package adds, with one line for each.
 
 ## Walks
 
@@ -115,19 +116,72 @@ These exits have no alias:
 - The Welstar statues.
 - The Crypt shafts A to G. The wiki has no walk for them.
 
+## Equipment lookup
+
+`req` and `rmob` look up equipment on [retroeq.com](https://retroeq.com). `req` searches for items by name.
+`rmob` searches for the items that a mob carries. You need Mudlet 4.10 or newer.
+
+### Look up an item or a mob
+
+1. Type `req` and part of an item name. For example, type `req modus`.
+2. To look up more than one item, separate the names with commas. For example, type `req venom,malice`.
+3. To look up a mob, type `rmob` and the mob name. For example, type `rmob baraticus`.
+4. To look up more than one mob, separate the names with commas. For example, type `rmob signevda,basilisk`.
+
+If you type `req` or `rmob` with no name, the package prints a short reminder of the command.
+
+Each result is one line: the item name, the mob that carries it in brackets, and the item stats. The package
+shows the first 50 results. If there are more, the package tells you how many it did not show. To get fewer
+results, search for more words.
+
+### Use the menu
+
+Each result starts with `[ menu ]`. Click it to open the menu. These actions are in the menu:
+
+- Copy the line to the clipboard.
+- Say the line to your party with `party say`.
+- Open the item on retroeq.com in your browser.
+- Open all items of that mob on retroeq.com in your browser.
+
+A left click runs the first action in the menu. The default first action is to copy the line. To change it,
+use `reqset click` (see below). If a line has no item name or mob name, the menu does not show the actions that
+need them.
+
+### Change the settings
+
+Type `reqset` with no words to see the settings. To change one, type `reqset`, the setting name, and a value.
+
+    reqset player <name>|off        also show the equipment of this player (default: the name from prot name)
+    reqset unavailable on|off       show items that are not available (default: off)
+    reqset window on|off            show results in their own window, not in the main window (default: off)
+    reqset click copy|say|item|mob  the action of a left click on [ menu ] (default: copy)
+    reqset colors <name>...|default  the colors of the result lines, in turn (default: two colors of the package)
+
+The `click` values mean: `copy` copies the line, `say` says it to your party, `item` opens the item in the
+browser, and `mob` opens the mob in the browser.
+
+To see the color names that you can use, type `lua showColors()`. If you give a name that Mudlet does not
+know, the package refuses it and keeps the old colors.
+
+A separate window has no menu. Each result there starts with one link, and the link runs the action that you
+set with `reqset click`.
+
+The package keeps these settings in the `retromud-qol-settings` folder of your Mudlet profile. This is the same
+folder that holds the protections settings. An update of the package does not remove them.
+
 ## Install
 
 1. Download `retromud-qol.mpackage` from the `dist` folder.
 2. In Mudlet, open the Package Manager (`Alt+O`), click Install, and pick the file.
 
 Uninstalling the package puts your profile back the way it was before you installed it, with one exception:
-your protections settings, watch list and party list stay in the `retromud-qol-settings` folder of your Mudlet
+your protections settings, watch list, party list and `req` settings stay in the `retromud-qol-settings` folder of your Mudlet
 profile, so that an update does not lose them. Delete that folder to remove them too.
 
 ## Credits
 
 The named walks, their nicknames, the idea of building walks on top of other walks, and reverse walks come from
-Froggy's movement scripts.
+Froggy's movement scripts. `req` and `rmob` follow Froggy's "EQ lookup commands for Mudlet".
 
 ## Build
 

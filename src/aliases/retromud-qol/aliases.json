@@ -2,6 +2,7 @@
   { "name": "speedwalk", "isFolder": "yes", "isActive": "yes" },
   { "name": "guilds", "isFolder": "yes", "isActive": "yes" },
   { "name": "world-transport", "isFolder": "yes", "isActive": "yes" },
+  { "name": "eq", "isFolder": "yes", "isActive": "yes" },
   { "name": "protections", "isFolder": "yes", "isActive": "yes" },
-  { "name": "qol", "isActive": "yes", "isFolder": "no", "regex": "^qol$" }
+  { "name": "qol", "isActive": "yes", "isFolder": "no", "regex": "^qol(?: (.*))?$" }
 ]

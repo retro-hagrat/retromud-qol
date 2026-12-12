@@ -1,1 +1,1 @@
-rmqol.help()
+rmqol.help(matches[2])

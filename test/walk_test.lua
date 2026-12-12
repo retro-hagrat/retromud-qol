@@ -1,6 +1,7 @@
 -- Tests for src/scripts/transport/walk.lua and walks.lua. Run from the repo root: lua test/walk_test.lua
 local root = (arg[0]:match("^(.*)/test/[^/]*$")) or "."
 dofile(root .. "/src/scripts/core/colors.lua")
+function rmqol.addHelp() end -- lifecycle.lua is not loaded here
 dofile(root .. "/src/scripts/transport/routes.lua")
 dofile(root .. "/src/scripts/transport/walks.lua")
 dofile(root .. "/src/scripts/transport/walk.lua")
