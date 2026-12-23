@@ -637,7 +637,12 @@ W.nicknames = {
     abarack = { aba = "ababank" },
     nineveh = { ninetavern = "ninevehtavern", nine = "ninevehtavern" },
     sungate = { sandbar = "chronos", paln = "joms", jomsviking = "joms", pal = "joms", artists = "retreat", cove = "sandybeach" },
+    -- <city><n|s|e|w>gate: from the Adventurer's Guild to the gate tile on that side of the city, like scarngate
     scar = { sin = "assassin", warren = "whome", warrenhome = "whome" },
+    sauronan = { saursgate = "sgate" },
+    edon = { edonwgate = "wedon" },
+    ign = { ignsgate = "siggy" },
+    keystone = { keystonengate = "ngate" },
     siggy = { bonecourt = "bc" },
     wedon = { kanku = "kankutree" },
 }

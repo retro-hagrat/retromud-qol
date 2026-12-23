@@ -48,6 +48,11 @@ eq(t.sauronan.cove, "n;out;2 e;7 s;6 nw;n;2 d", "sauronan reaches the beach thro
 eq(t.ngate.ngate, "", "an origin reaches itself")
 eq(t.keystone.gydnia, "n;e;3 n;2 sw;s;charthur;14 s;w", "chain: keystone walks through ngate")
 eq(t.keystone.statue6, t.keystone.gydnia, "chains carry nicknames")
+for nick, gate in pairs({ saursgate = "sgate", edonwgate = "wedon", ignsgate = "siggy", keystonengate = "ngate" }) do
+    local city = nick:match("^(%a-)[nsew]gate$")
+    city = city == "saur" and "sauronan" or city
+    eq(t[city][nick] ~= nil and t[city][nick] == t[city][gate], true, nick .. " is the walk to the city gate")
+end
 eq(t.sauronan.lag, "n;out;2 e;7 s;38 e", "chain through an origin alias")
 eq(t.grove.welstar, "2 u;24 nw;2 d", "restored grove walk")
 eq(t.grove.wedon, "2 u;15 w;4 nw", "grove to wedon is the corrected walk")
