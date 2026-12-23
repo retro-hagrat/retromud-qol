@@ -95,6 +95,12 @@ W.routes = {
         ["wedon"] = "w;2 n;2 nw;sw;n;3 nw;n;2 u;15 w;4 nw",
     },
     ["edon"] = {
+        -- edon: armor, bank, general, inn, weapon from the Adventurer's Guild; from the room files, walked 2026-12-23
+        ["edonarmor"] = "2 s;w;3 n;e",
+        ["edonbank"] = "2 s;e;n;w",
+        ["edongeneral"] = "2 s;w;4 n;w;s",
+        ["edoninn"] = "2 s;3 e;s;w",
+        ["edonweapon"] = "2 s;w;3 n;w",
         ["wedon"] = "2 s;7 w",
     },
     ["eldara"] = {
@@ -121,6 +127,12 @@ W.routes = {
         ["wysoom"] = "4 nw;7 w;6 nw",
     },
     ["ign"] = {
+        -- ign: armor, bank, general, inn, weapon from the Adventurer's Guild; from the room files, walked 2026-12-23
+        ["ignarmor"] = "e;n;e;s",
+        ["ignbank"] = "e;2 s;e",
+        ["igngeneral"] = "e;n;w;n",
+        ["igninn"] = "e;3 n;2 w;n;e",
+        ["ignweapon"] = "e;n;e;n",
         ["siggy"] = "e;3 s;4 w;2 s",
         ["unuok"] = "e;s;2 w;n;w",
     },
@@ -139,6 +151,12 @@ W.routes = {
         ["wysoomgate"] = "14 se",
     },
     ["keystone"] = {
+        -- keystone: armor, bank, general, inn, weapon from the Adventurer's Guild; from the room files, walked 2026-12-23
+        ["keystonearmor"] = "2 n",
+        ["keystonebank"] = "n;3 e;2 s;2 e;s;w",
+        ["keystonegeneral"] = "n;3 e;2 s;6 e;s;w",
+        ["keystoneinn"] = "n;3 e;2 s;7 e;n",
+        ["keystoneweapon"] = "n;2 e;n",
         ["joinwish"] = "n;3 e;3 s;2 e;n",
         ["maxtertwish"] = "n;3 e;3 s;4 e;u;w;s",
         ["ngate"] = "n;e;3 n",
@@ -162,6 +180,12 @@ W.routes = {
         ["scarngate"] = "sw;2 n",
     },
     ["ngate"] = {
+        -- keystone: armor, bank, general, inn, weapon from the city gate tile; from the room files, walked 2026-12-23
+        ["keystonearmor"] = "gate;2 s;w;n",
+        ["keystonebank"] = "gate;2 s;2 e;2 s;2 e;s;w",
+        ["keystonegeneral"] = "gate;2 s;2 e;2 s;6 e;s;w",
+        ["keystoneinn"] = "gate;2 s;2 e;2 s;7 e;n",
+        ["keystoneweapon"] = "gate;2 s;e;n",
         ["aba"] = "4 nw;3 w;u;w",
         ["ababank"] = "4 nw;3 w;u;w;gate;6 w;se;bank",
         ["abarack"] = "4 nw;3 w;u;w",
@@ -297,6 +321,12 @@ W.routes = {
         ["rajirift"] = "map",
     },
     ["sauronan"] = {
+        -- saur: armor, bank, general, inn, weapon from the Adventurer's Guild; from the room files, walked 2026-12-23
+        ["saurarmor"] = "n;out;2 nw;2 sw;w",
+        ["saurbank"] = "n;out;4 nw;4 w",
+        ["saurgeneral"] = "n;out;4 nw;2 w;n",
+        ["saurinn"] = "n;out;2 nw;5 ne;nw;3 n;e",
+        ["saurweapon"] = "n;out;2 nw;sw;w",
         ["atlantis"] = "n;out;2 e;4 n;nw;2 ne;nw;9 n;2 w;s",
         ["garon"] = "n;out;4 e;4 ne;2 n;2 e;mansion",
         ["gilgal"] = "n;out;2 e;3 s;4 w",
@@ -305,14 +335,25 @@ W.routes = {
         ["sgate"] = "n;out;2 e;7 s",
     },
     ["scar"] = {
+        -- scar: armor, bank, general, inn, weapon from the Adventurer's Guild; from the room files, walked 2026-12-23
+        ["scararmor"] = "e;s;2 w;s;e",
+        ["scarbank"] = "e;2 s;e",
+        ["scargeneral"] = "e;s;4 e;n",
+        ["scarinn"] = "e;s;2 w;nw",
+        ["scarweapon"] = "e;s;2 w;s;w",
         ["hope"] = "e;5 s;5 e;mansion;gates;door",
         ["manse"] = "e;5 s;5 e;mansion;gates;door",
         ["romus"] = "e;3 s;w",
-        ["scarbank"] = "e;2 s;e",
         ["scarngate"] = "e;2 n",
         ["whome"] = "e;5 s;7 e;s",
     },
     ["scarngate"] = {
+        -- scar: armor, bank, general, inn, weapon from the city gate tile; from the room files, walked 2026-12-23
+        ["scararmor"] = "3 s;2 w;s;e",
+        ["scarbank"] = "4 s;e",
+        ["scargeneral"] = "3 s;4 e;n",
+        ["scarinn"] = "3 s;2 w;nw",
+        ["scarweapon"] = "3 s;2 w;s;w",
         ["akan"] = "invis;ne;e;ne;e;door",
         ["alienist"] = "u;e;4 ne;46 e;3 d;3 s;2 sw;3 se;3 sw",
         ["assassin"] = "invis;u;e;3 ne;33 e;8 se;d;hole;search wall",
@@ -364,6 +405,12 @@ W.routes = {
         ["wysoom"] = "49 e;76 n",
     },
     ["siggy"] = {
+        -- ign: armor, bank, general, inn, weapon from the city gate tile; from the room files, walked 2026-12-23
+        ["ignarmor"] = "2 n;4 e;4 n;e;s",
+        ["ignbank"] = "2 n;4 e;n;e",
+        ["igngeneral"] = "2 n;2 e;4 n;e;n",
+        ["igninn"] = "2 n;2 e;7 n;e",
+        ["ignweapon"] = "2 n;4 e;4 n;e;n",
         ["argus"] = "nw;13 w;5 sw;2 w;sw;5 nw;3 e",
         ["arlynn"] = "nw;13 w;sw;6 s",
         ["ballach"] = "nw;13 w;5 sw;w;sw;2 w;3 sw;w;d;2 sw", -- ballach (map k), from the map files, not walked
@@ -417,6 +464,12 @@ W.routes = {
         ["siggy"] = "leave;2 se;3 e;se;fissure;u;5 se",
     },
     ["sungate"] = {
+        -- saur: armor, bank, general, inn, weapon from the city gate tile; from the room files, walked 2026-12-23
+        ["saurarmor"] = "gate;n;4 w;nw;w;2 nw;2 ne;w",
+        ["saurbank"] = "gate;6 n;2 w;4 nw;4 w",
+        ["saurgeneral"] = "gate;6 n;2 w;4 nw;2 w;n",
+        ["saurinn"] = "gate;10 n;2 ne;2 nw;3 n;e",
+        ["saurweapon"] = "gate;6 n;2 w;2 nw;sw;w",
         ["3sisters"] = "13 nw;d;6 w;d", -- 3sisters (map X), from the map files, not walked
         ["ana"] = "ne;8 n;2 d;9 ne;12 n;palace;gate;3 w;nw;2 n;ne;2 e",
         ["anastasia"] = "ne;nw;7 n;2 d;10 ne;11 n",
@@ -436,8 +489,8 @@ W.routes = {
         ["nightmare"] = "ne;nw;7 n;2 d;21 ne;3 d;pass;3 e;se;e;se;3 s;se;e;2 s",
         ["oro"] = "6 ne;13 e;u;2 e;u;2 e",
         ["pirate"] = "9 ne;17 e;d;4 e;11 ne;5 e;d", -- pirate (map N), from the map files, not walked
-        ["retreat"] = "6 nw;n", -- the Artists' Retreat (map &), on the cliff top; its exit is `retreat`
-        ["sandybeach"] = "7 nw;2 d;e", -- Sandy Beach (map P) at the foot of the cliffs below the retreat
+        ["retreat"] = "6 nw;n", -- walked 2026-12-23: the Artists' Retreat (map &), on the cliff top; its exit is `retreat`
+        ["sandybeach"] = "6 nw;n;2 d", -- walked 2026-12-23: Sandy Beach (map P), exit `cove`, two levels below the retreat
         ["seaspray"] = "ne;nw;7 ne;2 d;17 ne;6 e",
         ["sharpshooter"] = "26 e;ne;hills;search hill;5 e;s;e;s",
         ["swa"] = "38 e;5 ne;5 e",
@@ -448,6 +501,12 @@ W.routes = {
         ["wsh"] = "nw;8 w",
     },
     ["suthnas"] = {
+        -- suthnas: armor, bank, general, inn, weapon from the Adventurer's Guild; from the room files, walked 2026-12-23
+        ["suthnasarmor"] = "e;2 n;2 w;n;w;n;w",
+        ["suthnasbank"] = "e;s;3 e;3 s;e;s",
+        ["suthnasgeneral"] = "e;5 n;e;n",
+        ["suthnasinn"] = "e;2 n;8 w;s",
+        ["suthnasweapon"] = "e;8 n;2 w;s",
         ["suthnasegate"] = "e;13 s;gate;ne;n",
         ["suthnassgate"] = "e;13 s;gate",
     },
@@ -455,6 +514,12 @@ W.routes = {
         ["suthnassgate"] = "2 s;sw",
     },
     ["suthnassgate"] = {
+        -- suthnas: armor, bank, general, inn, weapon from the city gate tile; from the room files, walked 2026-12-23
+        ["suthnasarmor"] = "gate;3 nw;14 n;w",
+        ["suthnasbank"] = "gate;3 ne;5 n;e",
+        ["suthnasgeneral"] = "gate;18 n;e;n",
+        ["suthnasinn"] = "gate;9 nw;5 n;e",
+        ["suthnasweapon"] = "gate;3 nw;17 n;e",
         ["air tower"] = "2 se;9 e;5 ne;u;14 ne;3 e;u",
         ["airbridge"] = "2 se;9 e;5 ne;u;14 ne;u;3 e",
         ["alchie"] = "ne;2 n;3 nw;7 n;3 ne",
@@ -492,6 +557,12 @@ W.routes = {
         ["wysoomgate"] = "6 ne;26 e",
     },
     ["wedon"] = {
+        -- edon: armor, bank, general, inn, weapon from the city gate tile; from the room files, walked 2026-12-23
+        ["edonarmor"] = "gate;5 e;3 n;e",
+        ["edonbank"] = "gate;7 e;n;w",
+        ["edongeneral"] = "gate;3 e;4 n;e;s",
+        ["edoninn"] = "gate;9 e;s;w",
+        ["edonweapon"] = "gate;5 e;3 n;w",
         ["arakun"] = "nw;13 n;2 d;6 ne", -- arakun (map K), from the map files, not walked
         ["aztecs"] = "5 ne;12 e;2 d;jungle;4 e;8 n;2 nw",
         ["bananaville"] = "ne;n;2 d;17 n;nw;3 n;6 ne;5 e",
@@ -565,11 +636,10 @@ W.nicknames = {
         bobo = "bose", ctc = "center" },
     abarack = { aba = "ababank" },
     nineveh = { ninetavern = "ninevehtavern", nine = "ninevehtavern" },
-    sungate = { sandbar = "chronos", paln = "joms", jomsviking = "joms", pal = "joms" },
+    sungate = { sandbar = "chronos", paln = "joms", jomsviking = "joms", pal = "joms", artists = "retreat", cove = "sandybeach" },
     scar = { sin = "assassin", warren = "whome", warrenhome = "whome" },
     siggy = { bonecourt = "bc" },
     wedon = { kanku = "kankutree" },
-    sungate = { artists = "retreat", cove = "sandybeach" },
 }
 
 -- Other names for an origin.

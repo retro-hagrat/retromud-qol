@@ -28,9 +28,23 @@ eq(t.wedon.jungle, "5 ne;12 e;2 d", "wedon to the jungle")
 eq(t.scarngate.grove, "se;6 e", "scarngate to the grove")
 eq(t.ngate.hvillage, "5 nw;sw", "ngate to the haunted village")
 eq(t.sgate, t.sungate, "origin alias shares its table")
-eq(t.sungate.sandybeach, "7 nw;2 d;e", "sungate to the sandy beach")
+eq(t.sungate.sandbar, t.sungate.chronos, "sandbar still means chronos next to the artists and cove nicknames")
+
+-- Every major city has the same five service walks, named <city><kind>, from its gate tile and from its guild.
+for _, c in ipairs({ { "scar", "scarngate", "scar" }, { "saur", "sungate", "sauronan" }, { "edon", "wedon", "edon" },
+    { "ign", "siggy", "ign" }, { "keystone", "ngate", "keystone" }, { "suthnas", "suthnassgate", "suthnas" } }) do
+    for _, kind in ipairs({ "bank", "inn", "weapon", "general", "armor" }) do
+        local name = c[1] .. kind
+        eq(type(t[c[2]][name]), "string", c[2] .. " has " .. name)
+        eq(type(t[c[3]][name]), "string", c[3] .. " has " .. name)
+        eq(#t[c[3]][name] <= #t[c[2]][name] + 12, true, c[3] .. " " .. name .. " is not a detour through the gate")
+    end
+end
+eq(t.scarngate.scarbank, "4 s;e", "scarngate to the bank")
+eq(t.scar.scarbank, "e;2 s;e", "the guild walk to the bank is the one that was already known")
+eq(t.sungate.sandybeach, "6 nw;n;2 d", "sungate to the sandy beach")
 eq(t.sungate.artists, t.sungate.retreat, "artists is the retreat")
-eq(t.sauronan.cove, "n;out;2 e;7 s;7 nw;2 d;e", "sauronan reaches the beach through sungate")
+eq(t.sauronan.cove, "n;out;2 e;7 s;6 nw;n;2 d", "sauronan reaches the beach through sungate")
 eq(t.ngate.ngate, "", "an origin reaches itself")
 eq(t.keystone.gydnia, "n;e;3 n;2 sw;s;charthur;14 s;w", "chain: keystone walks through ngate")
 eq(t.keystone.statue6, t.keystone.gydnia, "chains carry nicknames")
