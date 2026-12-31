@@ -187,6 +187,26 @@ reset(); W.run("nin", send, out)
 eq(said[1]:find("nineveh", 1, true) ~= nil, true, "an unknown place lists places containing it")
 eq(levels[1], "err", "an unknown place is an error")
 
+reset(); W.run("edon edonsell", send, out)
+eq(sent[1] == "s" and sent[#sent] == "n" and #sent == 32, true, "edonsell sends 32 commands from guild to guild")
+local sells = 0
+for _, c in ipairs(sent) do if c == "sell carried" then sells = sells + 1 end end
+eq(sells == 3 and sent[#sent - 5] == "deposit all", true, "edonsell sells three times and deposits at the bank")
+
+for _, city in ipairs(W.sellCities) do
+    reset(); W.run(city .. " " .. city .. "sell", send, out)
+    local n, dep = 0, 0
+    for _, c in ipairs(sent) do
+        if c == "sell carried" then n = n + 1 elseif c == "deposit all" then dep = dep + 1 end
+    end
+    eq(n == 3 and dep == 1 and #sent > 10, true, city .. "sell sells three times and deposits once")
+end
+
+reset(); W.run("abarack abasell", send, out)
+eq(sent[1] == "gate" and sent[#sent] == "s" and #sent == 39, true, "abasell goes in at the South Gate and back out")
+
+eq(W.build().eldara.serit, "nw;8 ne;2 nw;ne", "eldara reaches the shrine of Serit")
+
 local wide = {}
 local function measure(m)
     for i, l in ipairs(lines(m)) do

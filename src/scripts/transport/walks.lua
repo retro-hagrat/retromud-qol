@@ -9,6 +9,11 @@ local W = rmqol.walks
 W.routes = {
     ["abarack"] = {
         ["ababank"] = "",
+        -- from the tile outside the South Gate: luxury armours, luxury weapons, armoury, smithy, general store
+        -- (sell carried), bank (deposit all), and back out; from the room files, read on the dev MUD 2026-12-31,
+        -- not walked
+        ["abasell"] = "gate;3 n;2 nw;ne;sell carried;2 sw;sell carried;ne;nw;w;se;ne;sell carried;2 sw;sell carried;"
+            .. "ne;se;ne;sell carried;sw;2 nw;2 e;se;bank;deposit all;out;se;5 s",
     },
     ["aftermath"] = {
         ["drakenopolis"] = "e;se;depart;10 d;map",
@@ -101,11 +106,32 @@ W.routes = {
         ["edongeneral"] = "2 s;w;4 n;w;s",
         ["edoninn"] = "2 s;3 e;s;w",
         ["edonweapon"] = "2 s;w;3 n;w",
+        -- armor, weapon and general shops (sell carried), then the bank (deposit all), then back to the guild
+        ["edonsell"] = "2 s;w;3 n;e;sell carried;w;w;sell carried;e;n;w;s;sell carried;n;e;4 s;e;e;n;w;"
+            .. "deposit all;e;s;w;2 n",
         ["wedon"] = "2 s;7 w",
     },
     ["eldara"] = {
         -- the newbie areas, walked from the ferry landing L on projects/eldoria/virtual/maps/lvl0.txt (2026-12-31)
         ["gremlins"] = "8 ne;9 e",
+        -- the rest were plotted on the same maps from L, by shortest path over land; not walked. `u` and `d` climb
+        -- over the water or the mountain, which needs flight (college, consuming). The wreckmaster graveyard is
+        -- under water and has no walk.
+        ["consuming"] = "11 ne;2 nw;n;2 nw;u;3 nw",
+        ["dragons"] = "11 ne;nw;n;11 ne",
+        ["fishing"] = "11 ne;2 nw;2 n;6 ne;6 nw;n;8 nw;8 w;nw",
+        ["gasping"] = "7 nw;3 sw;w;3 nw;4 w;nw;2 w;10 nw;w;2 nw;n;ne;2 nw;w;sw",
+        ["college"] = "12 ne;5 se;2 e;ne;n;15 ne;u;10 ne;d;ne",
+        ["lantern"] = "7 ne;e;se",
+        ["mausoleumne"] = "11 ne;2 nw;2 n;6 ne;nw;2 ne;2 n;nw;n;nw;n;nw;n",
+        ["mausoleumnw"] = "7 nw;3 sw;w;3 nw;4 w;nw;w;8 nw;n;ne;n;5 nw;4 ne",
+        ["mausoleumse"] = "15 ne;e;2 se",
+        ["mausoleumsw"] = "7 nw;3 sw;w;3 nw;4 w;nw;2 w;3 sw;4 nw;2 w;2 sw",
+        ["poorhouse"] = "12 ne;5 se;2 e;ne;4 se",
+        ["quarry"] = "11 ne;2 nw;2 n;6 ne;6 nw;n;8 nw;w;8 sw;4 s",
+        ["rewardshop"] = "n",
+        ["serit"] = "nw;8 ne;2 nw;ne",
+        ["silverwood"] = "12 ne;5 se;3 e;3 se",
         ["kingsley"] = "8 w;15 nw;2 ne;10 nw;sw",
         ["montfort"] = "6 w;5 nw",
         ["stonering"] = "ferry;2 u;10 n;6 nw;2 n",

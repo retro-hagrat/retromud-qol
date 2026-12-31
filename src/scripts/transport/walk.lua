@@ -17,11 +17,44 @@ local function steps(route)
     return s and #s or math.huge
 end
 
+-- <city>sell: from the Adventurer's Guild, "sell carried" at the armor, weapon and general shops, "deposit all" at
+-- the bank, and back to the guild. Each shop is walked to and back along its own walk and its reverse, so a city
+-- needs only the four walks. A walk that is already written by hand (edonsell) is kept. A shop whose walk cannot
+-- be reversed leaves the city without a run.
+W.sellCities = { "edon", "ign", "keystone", "saur", "scar", "suthnas" }
+local COMPASS = { n = "s", s = "n", e = "w", w = "e", ne = "sw", sw = "ne", nw = "se", se = "nw", u = "d", d = "u" }
+function W.addSellRuns(t)
+    for _, city in ipairs(W.sellCities) do
+        local o = city .. "adv"
+        local dests = t[o]
+        if dests and not dests[city .. "sell"] then
+            local run = {}
+            -- a compass step straight after its opposite is dropped with it, e.g. the way back from one shop
+            -- followed by the way out to the next
+            local function add(step)
+                if run[#run] and COMPASS[step] == run[#run] then run[#run] = nil else run[#run + 1] = step end
+            end
+            for _, shop in ipairs({ { "armor", "sell carried" }, { "weapon", "sell carried" },
+                { "general", "sell carried" }, { "bank", "deposit all" } }) do
+                local there = dests[city .. shop[1]]
+                local out = there and rmqol.transport.expand(there)
+                local back = there and W.reverse(there, o)
+                if not (out and back) then run = nil break end
+                for _, st in ipairs(out) do add(st) end
+                run[#run + 1] = shop[2]
+                for _, st in ipairs(back) do add(st) end
+            end
+            if run then dests[city .. "sell"] = table.concat(run, ";") end
+        end
+    end
+end
+
 -- Applies W.nicknames, W.originAliases and W.chains to W.routes. Returns { [origin] = { [dest] = route } }.
 -- An origin alias shares its origin's table. Every origin and alias can reach itself with "".
 function W.build()
     local t = {}
     for o, dests in pairs(W.routes) do t[o] = copy(dests) end
+    W.addSellRuns(t)
     for o, nicks in pairs(W.nicknames) do
         for nick, dest in pairs(nicks) do
             if t[o] and t[o][dest] then t[o][nick] = t[o][dest] end

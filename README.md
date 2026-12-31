@@ -30,7 +30,12 @@ becomes `off`.
 
 The Adventurer's Guild of each major city is `<city>adv` (`ignadv`, `edonadv`, `keystoneadv`, `sauradv`, `scaradv`,
 `suthnasadv`). The old names (`ign`, `edon`, ...) still work. A walk back into a city from its gate tile ends with
-the exit `gate` where the city has one. `eldara` has walks to `gremlins`, `montfort`, `uruk` and `kingsley`.
+the exit `gate` where the city has one. `eldara` (the ferry landing on Eldoria) has walks to every area on the island map: `walk eldara` lists them.
+Each planet's main city has a shop run, started at its Adventurer's Guild: `walk edon edonsell`, `walk ign ignsell`,
+`walk keystone keystonesell`, `walk saur saursell`, `walk scar scarsell` and `walk suthnas suthnassell`. It sells carried
+items (`sell carried`) at the armor, weapon and general shops, deposits all at the bank, and walks back to the guild.
+`walk abarack abasell` (`walk aba abasell`) does the same in Abarack on Welstar, from the tile outside the South Gate: the
+luxury armours, luxury weapons, armoury, smithy and general store, then the bank, then back out to that tile.
 
 Lists are in columns no wider than 80 characters. Other names are folded into one line under each list, for
 example `other names: sgate = sungate, statue6 = gydnia`. Every other name still works when you type it.
