@@ -1,1 +1,12 @@
-[ { "name": "protections", "isFolder": "yes", "isActive": "yes" } ]
+[
+  {
+    "name": "protections",
+    "isFolder": "yes",
+    "isActive": "yes"
+  },
+  {
+    "name": "feast",
+    "isFolder": "yes",
+    "isActive": "yes"
+  }
+]

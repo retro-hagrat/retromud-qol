@@ -17,7 +17,7 @@ see a list of the commands that the package adds, with one line for each.
     walk nin                   no place is called nin: list the places that contain it
     walk n;4 ne;2 n            walk a route you type (it must contain ; or ,)
 
-There are about 1100 named walks from 58 places. Some places have other names (`sgate` is `sungate`), some
+There are about 1100 named walks from 58 places. Some places have other names (`sgate` is `sungate`, `ign` is `ignadv`, the Igneous Adventurer's Guild), some
 destinations have nicknames (`statue6` is `gydnia`), and some places get every walk of a nearby place by
 walking there first (`keystone` gets the walks of `ngate`). Like `wt`, a walk is blind: it only works from the
 place it names, and a blocked step does not stop the rest.
@@ -27,6 +27,10 @@ have a known opposite (`n` and `s`, `in` and `out`, `path` and `leave`, ...). If
 `charthur`, the walk is refused and nothing is sent. Some named exits are reversed the way Froggy used them, and
 may be wrong in other places: `leave` becomes `tower`, `deeper` becomes `w`, `alcove` becomes `out` and `bridge`
 becomes `off`.
+
+The Adventurer's Guild of each major city is `<city>adv` (`ignadv`, `edonadv`, `keystoneadv`, `sauradv`, `scaradv`,
+`suthnasadv`). The old names (`ign`, `edon`, ...) still work. A walk back into a city from its gate tile ends with
+the exit `gate` where the city has one. `eldara` has walks to `gremlins`, `montfort`, `uruk` and `kingsley`.
 
 Lists are in columns no wider than 80 characters. Other names are folded into one line under each list, for
 example `other names: sgate = sungate, statue6 = gydnia`. Every other name still works when you type it.
@@ -115,6 +119,14 @@ These exits have no alias:
 - The daily list of which shaft, ship and statue lead where. It changes at each boot. See the wiki.
 - The Welstar statues.
 - The Crypt shafts A to G. The wiki has no walk for them.
+
+## Feast countdown
+
+When someone starts a feast the game says `<name>'s jaws widen and a bit of drool slobbers from them.` The feast
+lands 3 combat rounds later. The package counts the rounds from the `*** NEW ROUND ***` lines and sends
+`think Feast incoming (N rounds): <name>` at the warning and at each round. The countdown ends when the feast lands
+or when the feaster dies. It does not know who the feast is aimed at, and an interrupted feast shows no line. The
+trigger is in `src/scripts/feast/feast.lua`.
 
 ## Equipment lookup
 

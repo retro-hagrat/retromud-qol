@@ -94,7 +94,7 @@ W.routes = {
         ["ikara"] = "w;2 n;2 nw;sw;n;3 nw;n;2 w;cross bridge;sw",
         ["wedon"] = "w;2 n;2 nw;sw;n;3 nw;n;2 u;15 w;4 nw",
     },
-    ["edon"] = {
+    ["edonadv"] = {
         -- edon: armor, bank, general, inn, weapon from the Adventurer's Guild; from the room files, walked 2026-12-23
         ["edonarmor"] = "2 s;w;3 n;e",
         ["edonbank"] = "2 s;e;n;w",
@@ -104,7 +104,12 @@ W.routes = {
         ["wedon"] = "2 s;7 w",
     },
     ["eldara"] = {
+        -- the newbie areas, walked from the ferry landing L on projects/eldoria/virtual/maps/lvl0.txt (2026-12-31)
+        ["gremlins"] = "8 ne;9 e",
+        ["kingsley"] = "8 w;15 nw;2 ne;10 nw;sw",
+        ["montfort"] = "6 w;5 nw",
         ["stonering"] = "ferry;2 u;10 n;6 nw;2 n",
+        ["uruk"] = "8 w;15 nw;2 ne;se",
     },
     ["firwood"] = {
         ["drakenopolis"] = "s;leave;nw;3 w;depart;4 d;map",
@@ -126,7 +131,7 @@ W.routes = {
         ["welstar"] = "2 u;24 nw;2 d",
         ["wysoom"] = "4 nw;7 w;6 nw",
     },
-    ["ign"] = {
+    ["ignadv"] = {
         -- ign: armor, bank, general, inn, weapon from the Adventurer's Guild; from the room files, walked 2026-12-23
         ["ignarmor"] = "e;n;e;s",
         ["ignbank"] = "e;2 s;e",
@@ -150,7 +155,7 @@ W.routes = {
         ["welstargate"] = "30 sw;16 s",
         ["wysoomgate"] = "14 se",
     },
-    ["keystone"] = {
+    ["keystoneadv"] = {
         -- keystone: armor, bank, general, inn, weapon from the Adventurer's Guild; from the room files, walked 2026-12-23
         ["keystonearmor"] = "2 n",
         ["keystonebank"] = "n;3 e;2 s;2 e;s;w",
@@ -320,7 +325,7 @@ W.routes = {
     ["rajirift"] = {
         ["rajirift"] = "map",
     },
-    ["sauronan"] = {
+    ["sauradv"] = {
         -- saur: armor, bank, general, inn, weapon from the Adventurer's Guild; from the room files, walked 2026-12-23
         ["saurarmor"] = "n;out;2 nw;2 sw;w",
         ["saurbank"] = "n;out;4 nw;4 w",
@@ -334,7 +339,7 @@ W.routes = {
         ["salm"] = "s;e;merchant-guild;e;s;e;s",
         ["sgate"] = "n;out;2 e;7 s",
     },
-    ["scar"] = {
+    ["scaradv"] = {
         -- scar: armor, bank, general, inn, weapon from the Adventurer's Guild; from the room files, walked 2026-12-23
         ["scararmor"] = "e;s;2 w;s;e",
         ["scarbank"] = "e;2 s;e",
@@ -500,7 +505,7 @@ W.routes = {
         ["wcl"] = "nw;8 w;4 nw;2 d;5 w",
         ["wsh"] = "nw;8 w",
     },
-    ["suthnas"] = {
+    ["suthnasadv"] = {
         -- suthnas: armor, bank, general, inn, weapon from the Adventurer's Guild; from the room files, walked 2026-12-23
         ["suthnasarmor"] = "e;2 n;2 w;n;w;n;w",
         ["suthnasbank"] = "e;s;3 e;3 s;e;s",
@@ -638,25 +643,26 @@ W.nicknames = {
     nineveh = { ninetavern = "ninevehtavern", nine = "ninevehtavern" },
     sungate = { sandbar = "chronos", paln = "joms", jomsviking = "joms", pal = "joms", artists = "retreat", cove = "sandybeach" },
     -- <city><n|s|e|w>gate: from the Adventurer's Guild to the gate tile on that side of the city, like scarngate
-    scar = { sin = "assassin", warren = "whome", warrenhome = "whome" },
-    sauronan = { saursgate = "sgate" },
-    edon = { edonwgate = "wedon" },
-    ign = { ignsgate = "siggy" },
-    keystone = { keystonengate = "ngate" },
+    scaradv = { sin = "assassin", warren = "whome", warrenhome = "whome" },
+    sauradv = { saursgate = "sgate" },
+    edonadv = { edonwgate = "wedon" },
+    ignadv = { ignsgate = "siggy" },
+    keystoneadv = { keystonengate = "ngate" },
     siggy = { bonecourt = "bc" },
     wedon = { kanku = "kankutree" },
 }
 
 -- Other names for an origin.
-W.originAliases = { aba = "abarack", sgate = "sungate", saur = "sauronan" }
+W.originAliases = { aba = "abarack", sgate = "sungate", saur = "sauradv", sauronan = "sauradv", edon = "edonadv", ign = "ignadv",
+    keystone = "keystoneadv", scar = "scaradv", suthnas = "suthnasadv" }
 
 -- { to, from }, applied in order: every walk from `from` also starts at `to`, by walking to `from` first.
 W.chains = {
-    { "sauronan", "sgate" }, { "keystone", "ngate" }, { "nintemp", "nineveh" }, { "scar", "scarngate" },
-    { "edon", "wedon" }, { "grove", "wedon" }, { "druid", "grove" },
-    { "ignrift", "siggy" }, { "ign", "siggy" }, { "mworm", "siggy" }, { "soultravel", "siggy" }, { "borales", "siggy" },
+    { "sauradv", "sgate" }, { "keystoneadv", "ngate" }, { "nintemp", "nineveh" }, { "scaradv", "scarngate" },
+    { "edonadv", "wedon" }, { "grove", "wedon" }, { "druid", "grove" },
+    { "ignrift", "siggy" }, { "ignadv", "siggy" }, { "mworm", "siggy" }, { "soultravel", "siggy" }, { "borales", "siggy" },
     { "scarngate", "questor" }, { "sin", "scarngate" },
-    { "polterrhome", "scar" }, { "polterrhome", "scarngate" }, { "necroscarr", "scar" }, { "necroscarr", "scarngate" },
+    { "polterrhome", "scaradv" }, { "polterrhome", "scarngate" }, { "necroscarr", "scaradv" }, { "necroscarr", "scarngate" },
     { "citadelnecro", "sungate" }, { "castle", "sungate" }, { "druidadv", "wedon" },
-    { "suthnas", "suthnassgate" }, { "suthnasegate", "suthnassgate" },
+    { "suthnasadv", "suthnassgate" }, { "suthnasegate", "suthnassgate" },
 }

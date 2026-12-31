@@ -21,18 +21,22 @@ eq(t.ngate.gydnia, "2 sw;s;charthur;14 s;w", "plain walk")
 eq(t.ngate.statue6, t.ngate.gydnia, "destination nickname")
 eq(t.wedon.kankutree, "5 nw;5 w;2 d", "wedon to the kanku tree")
 eq(t.wedon.kanku, t.wedon.kankutree, "kanku is the kanku tree")
-eq(t.edon.kankutree, "2 s;7 w;5 nw;5 w;2 d", "edon reaches the kanku tree through wedon")
+eq(t.edonadv.kankutree, "2 s;7 w;5 nw;5 w;2 d", "edon reaches the kanku tree through wedon")
 eq(t.siggy.molds, "nw;13 w;4 sw;w", "siggy to the molds")
 eq(t.sungate.ettin, "30 e;u;8 ne", "sungate to the ettin trail")
 eq(t.wedon.jungle, "5 ne;12 e;2 d", "wedon to the jungle")
 eq(t.scarngate.grove, "se;6 e", "scarngate to the grove")
 eq(t.ngate.hvillage, "5 nw;sw", "ngate to the haunted village")
 eq(t.sgate, t.sungate, "origin alias shares its table")
+for _, c in ipairs({ "edon", "ign", "keystone", "saur", "sauronan", "scar", "suthnas" }) do
+    eq(type(t[c]), "table", "the old origin name " .. c .. " still works")
+    eq(t[c], t[(c == "sauronan" and "saur" or c) .. "adv"], c .. " is an alias of its adv origin")
+end
 eq(t.sungate.sandbar, t.sungate.chronos, "sandbar still means chronos next to the artists and cove nicknames")
 
 -- Every major city has the same five service walks, named <city><kind>, from its gate tile and from its guild.
-for _, c in ipairs({ { "scar", "scarngate", "scar" }, { "saur", "sungate", "sauronan" }, { "edon", "wedon", "edon" },
-    { "ign", "siggy", "ign" }, { "keystone", "ngate", "keystone" }, { "suthnas", "suthnassgate", "suthnas" } }) do
+for _, c in ipairs({ { "scar", "scarngate", "scaradv" }, { "saur", "sungate", "sauradv" }, { "edon", "wedon", "edonadv" },
+    { "ign", "siggy", "ignadv" }, { "keystone", "ngate", "keystoneadv" }, { "suthnas", "suthnassgate", "suthnasadv" } }) do
     for _, kind in ipairs({ "bank", "inn", "weapon", "general", "armor" }) do
         local name = c[1] .. kind
         eq(type(t[c[2]][name]), "string", c[2] .. " has " .. name)
@@ -41,24 +45,24 @@ for _, c in ipairs({ { "scar", "scarngate", "scar" }, { "saur", "sungate", "saur
     end
 end
 eq(t.scarngate.scarbank, "4 s;e", "scarngate to the bank")
-eq(t.scar.scarbank, "e;2 s;e", "the guild walk to the bank is the one that was already known")
+eq(t.scaradv.scarbank, "e;2 s;e", "the guild walk to the bank is the one that was already known")
 eq(t.sungate.sandybeach, "6 nw;n;2 d", "sungate to the sandy beach")
 eq(t.sungate.artists, t.sungate.retreat, "artists is the retreat")
-eq(t.sauronan.cove, "n;out;2 e;7 s;6 nw;n;2 d", "sauronan reaches the beach through sungate")
+eq(t.sauradv.cove, "n;out;2 e;7 s;6 nw;n;2 d", "sauronan reaches the beach through sungate")
 eq(t.ngate.ngate, "", "an origin reaches itself")
-eq(t.keystone.gydnia, "n;e;3 n;2 sw;s;charthur;14 s;w", "chain: keystone walks through ngate")
-eq(t.keystone.statue6, t.keystone.gydnia, "chains carry nicknames")
+eq(t.keystoneadv.gydnia, "n;e;3 n;2 sw;s;charthur;14 s;w", "chain: keystone walks through ngate")
+eq(t.keystoneadv.statue6, t.keystoneadv.gydnia, "chains carry nicknames")
 for nick, gate in pairs({ saursgate = "sgate", edonwgate = "wedon", ignsgate = "siggy", keystonengate = "ngate" }) do
     local city = nick:match("^(%a-)[nsew]gate$")
-    city = city == "saur" and "sauronan" or city
+    city = (city == "saur" and "sauradv" or city .. "adv")
     eq(t[city][nick] ~= nil and t[city][nick] == t[city][gate], true, nick .. " is the walk to the city gate")
 end
-eq(t.sauronan.lag, "n;out;2 e;7 s;38 e", "chain through an origin alias")
+eq(t.sauradv.lag, "n;out;2 e;7 s;38 e", "chain through an origin alias")
 eq(t.grove.welstar, "2 u;24 nw;2 d", "restored grove walk")
 eq(t.grove.wedon, "2 u;15 w;4 nw", "grove to wedon is the corrected walk")
 eq(t.siggy.utopia, "2 ne;n;nw;2 ne", "siggy to utopia")
-eq(t.ign.utopia, "e;3 s;4 w;2 s;2 ne;n;nw;2 ne", "ign reaches utopia through siggy")
-eq(t.keystone.joinwish, "n;3 e;3 s;2 e;n", "placeholder step removed")
+eq(t.ignadv.utopia, "e;3 s;4 w;2 s;2 ne;n;nw;2 ne", "ign reaches utopia through siggy")
+eq(t.keystoneadv.joinwish, "n;3 e;3 s;2 e;n", "placeholder step removed")
 
 local bad, n = {}, 0
 for o, ds in pairs(t) do
@@ -93,7 +97,7 @@ eq(t.q.s, "e;s", "the later chain adds q to s")
 eq(t.p.s, "n;e;s", "and the earlier chain still passes it on")
 W.routes, W.nicknames, W.originAliases, W.chains = saved[1], saved[2], saved[3], saved[4]
 t = W.build()
-eq(t.scar and t.scar.wysoom ~= nil, true, "walk scar wysoom works (through scarngate and questor)")
+eq(t.scaradv and t.scaradv.wysoom ~= nil, true, "walk scar wysoom works (through scarngate and questor)")
 
 ---------------------------------------------------------------- run
 local sent, said, levels
@@ -107,6 +111,8 @@ eq(levels[1], "ok", "named walk is reported green")
 reset(); eq(W.run("  NGATE  Gydnia ", send, out), true, "case and spaces are ignored")
 reset(); eq(W.run("sgate wsh", send, out), true, "origin alias")
 eq(table.concat(sent, " "), "nw w w w w w w w w", "origin alias steps")
+reset(); eq(W.run("retreat sauradv", send, out), true, "walk back to the Saur guild from the retreat")
+eq(table.concat(sent, " "), "s se se se se se se gate n n n n n n w w adv s", "the way back into the guild is adv, not in")
 reset(); eq(W.run("suthnassgate air tower", send, out), true, "destination with a space")
 reset(); eq(W.run("n;2 e", send, out), true, "typed route")
 eq(table.concat(sent, " "), "n e e", "typed route steps")
@@ -128,6 +134,15 @@ eq(#sent, 0, "nothing sent on a bad request")
 eq(table.concat(W.reverse("2 n;ne;path"), " "), "leave sw s s", "reverse flips order and steps")
 eq(W.reverse("n;charthur"), nil, "a step with no opposite cannot be reversed")
 eq(select(2, W.reverse("n;charthur")):find("charthur", 1, true) ~= nil, true, "the reason names the step")
+-- the Saur guild: out leads to the street, and the way back in from the street is `adv`; the gate tile is entered by `gate`
+eq(table.concat(W.reverse("n;out;2 e", "sauradv"), " "), "w w adv s", "back to the Saur guild goes in by adv")
+eq(table.concat(W.reverse("n;out;2 e", "saur"), " "), "w w adv s", "the old origin name gets the same fix")
+eq(table.concat(W.reverse("n;out;2 e", "ignadv"), " "), "w w in s", "other origins still reverse out to in")
+eq(table.concat(W.reverse("n;out;2 e;7 s;3 e", "sauradv"), " "), "w w w gate n n n n n n w w adv s", "the gate tile is entered by gate")
+eq(table.concat(W.reverse("n;out;2 e;6 s", "sauradv"), " "), "n n n n n n w w adv s", "no gate tile, no gate step")
+eq(table.concat(W.reverse("2 s;7 w;3 n", "edonadv"), " "), "s s s gate e e e e e e n n", "Edon: the gate tile is entered by gate")
+eq(table.concat(W.reverse("n;e;3 n;2 e", "keystoneadv"), " "), "w w gate s s w s", "Keystone: the gate tile is entered by gate")
+eq(table.concat(W.reverse("e;13 s;gate", "suthnasadv"), " "), "gate " .. ("n "):rep(12) .. "n w", "Suthnas: gate is its own way back")
 reset(); eq(W.run("wsh sgate", send, out), true, "reversed walk")
 eq(table.concat(sent, " "), "e e e e e e e e se", "reversed walk steps")
 eq(said[1]:find("(reversed)", 1, true) ~= nil, true, "reversed walk is labelled")

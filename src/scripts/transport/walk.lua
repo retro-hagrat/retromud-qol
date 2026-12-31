@@ -143,7 +143,7 @@ local function backTo(t, place)
     local m = {}
     for o, ds in pairs(t) do
         if o ~= place and ds[place] and ds[place] ~= "" and not (t[place] and t[place][o])
-            and W.reverse(ds[place]) then
+            and W.reverse(ds[place], o) then
             m[o] = ds[place]
         end
     end
@@ -172,16 +172,39 @@ W.opposite = {
     ["in"] = "out", out = "in", enter = "out", valley = "leave", tower = "leave", path = "leave", leave = "tower",
     downstairs = "upstairs", upstairs = "downstairs", cave = "away", away = "cave", fore = "aft", aft = "fore",
     starboard = "port", port = "starboard", sanctum = "antechamber", antechamber = "sanctum", deeper = "w",
-    alcove = "out", bridge = "off", invis = "invis",
+    alcove = "out", bridge = "off", invis = "invis", gate = "gate",
+}
+
+-- Where the way back differs from W.opposite, per origin: { prefix, { [step number] = way back } }. A rule applies
+-- to the routes that start with its prefix. From sauradv: the first `out` leaves the foyer for the street, and the
+-- street's way back in is `adv`, not `in` (truthswb.c). The seventh `s` of "n;out;2 e;7 s" walks from sun1 onto the
+-- gate tile outside the south gate, and the way back in from that tile is `gate`, not `n` (virtual/server.c). The
+-- Edon and Keystone gate tiles are the same: their walks into the city start with `gate` (walked 2026-12-23).
+W.reverseAs = {
+    sauradv = {
+        { "n;out", { [2] = "adv" } },
+        { "n;out;2 e;7 s", { [2] = "adv", [11] = "gate" } },
+    },
+    -- the gate tile outside the city is left by its own exit `gate`, also the way in from the last step to it
+    edonadv = { { "2 s;7 w", { [9] = "gate" } } },
+    keystoneadv = { { "n;e;3 n", { [5] = "gate" } } },
 }
 
 -- The steps of `route` walked backwards. Returns nil, why if a step has no known opposite.
-function W.reverse(route)
+-- `origin` is where the route starts, for W.reverseAs.
+function W.reverse(route, origin)
     local s, why = rmqol.transport.expand(route)
     if not s then return nil, why end
+    local over = {}
+    for _, rule in ipairs(W.reverseAs[W.originAliases[origin or ""] or origin or ""] or {}) do
+        local pre = rmqol.transport.expand(rule[1])
+        local same = #pre <= #s
+        for i = 1, #pre do same = same and pre[i]:lower() == s[i]:lower() end
+        if same then for i, way in pairs(rule[2]) do over[i] = way end end
+    end
     local back = {}
     for i = #s, 1, -1 do
-        local o = W.opposite[s[i]:lower()]
+        local o = over[i] or W.opposite[s[i]:lower()]
         if not o then return nil, ("cannot reverse step '%s'"):format(s[i]) end
         back[#back + 1] = o
     end
@@ -260,7 +283,7 @@ function W.run(text, send, out)
         return walkSteps(s, label, send, out)
     end
     if back then
-        local s, why = W.reverse(back)
+        local s, why = W.reverse(back, to)
         if not s then
             out(("%s: no direct walk, and the walk %s %s %s"):format(label, esc(to), esc(from), why), "err")
             return false

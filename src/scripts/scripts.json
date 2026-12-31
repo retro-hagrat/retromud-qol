@@ -1,6 +1,27 @@
 [
-  { "name": "core", "isFolder": "yes", "isActive": "yes" },
-  { "name": "transport", "isFolder": "yes", "isActive": "yes" },
-  { "name": "protections", "isFolder": "yes", "isActive": "yes" },
-  { "name": "eq", "isFolder": "yes", "isActive": "yes" }
+  {
+    "name": "core",
+    "isFolder": "yes",
+    "isActive": "yes"
+  },
+  {
+    "name": "transport",
+    "isFolder": "yes",
+    "isActive": "yes"
+  },
+  {
+    "name": "protections",
+    "isFolder": "yes",
+    "isActive": "yes"
+  },
+  {
+    "name": "eq",
+    "isFolder": "yes",
+    "isActive": "yes"
+  },
+  {
+    "name": "feast",
+    "isFolder": "yes",
+    "isActive": "yes"
+  }
 ]

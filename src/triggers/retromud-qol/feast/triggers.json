@@ -1,0 +1,1 @@
+[ { "name": "feast-line", "isActive": "yes", "isFolder": "no", "patterns": [ { "pattern": "^", "type": "regex" } ] } ]
