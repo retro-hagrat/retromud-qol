@@ -205,7 +205,7 @@ end
 reset(); W.run("abarack abasell", send, out)
 eq(sent[1] == "gate" and sent[#sent] == "s" and #sent == 39, true, "abasell goes in at the South Gate and back out")
 
-eq(W.build().eldara.serit, "nw;8 ne;2 nw;ne", "eldara reaches the shrine of Serit")
+eq(W.build().eldoria.serit, "nw;8 ne;2 nw;ne", "eldoria reaches the shrine of Serit")
 
 local wide = {}
 local function measure(m)

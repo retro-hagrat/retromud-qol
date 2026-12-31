@@ -75,7 +75,7 @@ W.routes = {
         ["astral"] = "w;u;se;16 e;d",
         ["blackmere"] = "w;sw;3 s;eldaria;ferry;u;4 ne;15 n",
         ["crowe"] = "w",
-        ["eldaria"] = "w;sw;3 s;eldaria",
+        ["eldoria"] = "w;sw;3 s;eldaria",
         ["raceleader"] = "2 n;4 e;s;e;enter",
         ["tyberald"] = "w;sw;3 s;eldaria;ferry;u;4 ne;15 n",
     },
@@ -111,7 +111,7 @@ W.routes = {
             .. "deposit all;e;s;w;2 n",
         ["wedon"] = "2 s;7 w",
     },
-    ["eldara"] = {
+    ["eldoria"] = {
         -- the newbie areas, walked from the ferry landing L on projects/eldoria/virtual/maps/lvl0.txt (2026-12-31)
         ["gremlins"] = "8 ne;9 e",
         -- the rest were plotted on the same maps from L, by shortest path over land; not walked. `u` and `d` climb
@@ -397,8 +397,7 @@ W.routes = {
         ["danowyr"] = "2 se;4 s;4 sw",
         ["dhampir"] = "se;s;11 se;7 e", -- dhampircamp (map v), from the map files, not walked
         ["dollmansion"] = "e;u;3 ne;30 e;3 se;d", -- doll_mansion (map D), from the map files, not walked
-        ["eldara"] = "u;2 se;2 s;7 sw;s;d;ferry",
-        ["eldaria"] = "se;sw;invis;u;2 se;4 sw;2 w;sw;3 s;d",
+        ["eldoria"] = "u;2 se;2 s;7 sw;s;d;ferry",
         ["flea"] = "e",
         ["flor"] = "invis;u;e;3 ne;26 e;3 ne;25 e;d",
         ["flynd"] = "se;s;22 se;10 e",
