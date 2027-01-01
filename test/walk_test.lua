@@ -134,6 +134,7 @@ eq(#sent, 0, "nothing sent on a bad request")
 eq(table.concat(W.reverse("2 n;ne;path"), " "), "leave sw s s", "reverse flips order and steps")
 eq(W.reverse("n;charthur"), nil, "a step with no opposite cannot be reversed")
 eq(select(2, W.reverse("n;charthur")):find("charthur", 1, true) ~= nil, true, "the reason names the step")
+eq(table.concat(W.reverse("u;2 se;2 s;7 sw;s;d;ferry", "scaradv"), " "), "ferry u n ne ne ne ne ne ne ne n n nw nw d", "scar to eldoria reverses through the ferry")
 -- the Saur guild: out leads to the street, and the way back in from the street is `adv`; the gate tile is entered by `gate`
 eq(table.concat(W.reverse("n;out;2 e", "sauradv"), " "), "w w adv s", "back to the Saur guild goes in by adv")
 eq(table.concat(W.reverse("n;out;2 e", "saur"), " "), "w w adv s", "the old origin name gets the same fix")

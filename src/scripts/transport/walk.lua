@@ -205,7 +205,7 @@ W.opposite = {
     ["in"] = "out", out = "in", enter = "out", valley = "leave", tower = "leave", path = "leave", leave = "tower",
     downstairs = "upstairs", upstairs = "downstairs", cave = "away", away = "cave", fore = "aft", aft = "fore",
     starboard = "port", port = "starboard", sanctum = "antechamber", antechamber = "sanctum", deeper = "w",
-    alcove = "out", bridge = "off", invis = "invis", gate = "gate",
+    alcove = "out", bridge = "off", invis = "invis", gate = "gate", ferry = "ferry",
 }
 
 -- Where the way back differs from W.opposite, per origin: { prefix, { [step number] = way back } }. A rule applies
