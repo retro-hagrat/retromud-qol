@@ -36,6 +36,7 @@ Each planet's main city has a shop run, started at its Adventurer's Guild: `walk
 items (`sell carried`) at the armor, weapon and general shops, deposits all at the bank, and walks back to the guild.
 `walk abarack abasell` (`walk aba abasell`) does the same in Abarack on Welstar, from the tile outside the South Gate: the
 luxury armours, luxury weapons, armoury, smithy and general store, then the bank, then back out to that tile.
+`walk abarack abaluxarmor` and `walk abarack abaluxweapon` go to the luxury armours and the luxury weapons shop alone.
 
 Lists are in columns no wider than 80 characters. Other names are folded into one line under each list, for
 example `other names: sgate = sungate, statue6 = gydnia`. Every other name still works when you type it.

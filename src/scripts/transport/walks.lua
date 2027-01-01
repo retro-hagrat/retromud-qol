@@ -9,6 +9,9 @@ local W = rmqol.walks
 W.routes = {
     ["abarack"] = {
         ["ababank"] = "",
+        -- the first two stops of abasell; which of the two is armours and which weapons is from the room order, not walked
+        ["abaluxarmor"] = "gate;3 n;2 nw;ne",
+        ["abaluxweapon"] = "gate;3 n;2 nw;sw",
         -- from the tile outside the South Gate: luxury armours, luxury weapons, armoury, smithy, general store
         -- (sell carried), bank (deposit all), and back out; from the room files, read on the dev MUD 2026-12-31,
         -- not walked
@@ -664,7 +667,7 @@ W.routes = {
 W.nicknames = {
     ngate = { camprefuge = "refuge", statue6 = "gydnia", statue7 = "gabby", grimlocks = "grimlock", palim = "bose",
         bobo = "bose", ctc = "center" },
-    abarack = { aba = "ababank" },
+    abarack = { aba = "ababank", luxarmor = "abaluxarmor", luxweapon = "abaluxweapon" },
     nineveh = { ninetavern = "ninevehtavern", nine = "ninevehtavern" },
     sungate = { sandbar = "chronos", paln = "joms", jomsviking = "joms", pal = "joms", artists = "retreat", cove = "sandybeach" },
     -- <city><n|s|e|w>gate: from the Adventurer's Guild to the gate tile on that side of the city, like scarngate

@@ -205,6 +205,8 @@ end
 
 reset(); W.run("abarack abasell", send, out)
 eq(sent[1] == "gate" and sent[#sent] == "s" and #sent == 39, true, "abasell goes in at the South Gate and back out")
+reset(); W.run("abarack abaluxweapon", send, out)
+eq(sent[1] == "gate" and sent[#sent] == "sw" and #sent == 7, true, "abaluxweapon is a short walk from the gate tile")
 
 eq(W.build().eldoria.serit, "nw;8 ne;2 nw;ne", "eldoria reaches the shrine of Serit")
 
